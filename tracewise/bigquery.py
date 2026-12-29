@@ -31,6 +31,7 @@ _FIELDS = ("jobReference(projectId,jobId,location),status(state,errorResult(reas
 _REASONS = {
     "accessDenied": ("permission_denied", "BigQuery denied access to a resource."),
     "invalidQuery": ("sql_error", "BigQuery rejected the query or its execution."),
+    "quotaExceeded": ("failed", "BigQuery reported that a provider quota was exceeded."),
     "rateLimitExceeded": ("rate_limited", "BigQuery reported a rate or concurrency limit."),
     "jobRateLimitExceeded": ("rate_limited", "The job reached a rate or concurrency limit."),
     "timeout": ("timeout", "The operation exceeded its execution time limit."),

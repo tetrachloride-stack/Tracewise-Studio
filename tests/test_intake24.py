@@ -195,6 +195,34 @@ class ExportIntakeTest(unittest.TestCase):
 
 
 class BigQueryIntakeTest(unittest.TestCase):
+    def test_terminal_quota_is_distinct_from_throttling_and_unknown_failure(self):
+        for reason, family, cause in (
+                ('quotaExceeded', 'cloud', 'provider_quota_exceeded'),
+                ('rateLimitExceeded', 'api', 'rate_limited'),
+                ('jobRateLimitExceeded', 'api', 'rate_limited'),
+                ('unrecognizedLimit', 'unknown', None)):
+            with self.subTest(reason=reason):
+                doc = bq_document({'state': 'DONE', 'errorResult': {
+                    'reason': reason, 'message': 'Untrusted context not for export'}})
+                bundle = prepare_intake(doc)
+                report = investigate(bundle, lean='off')
+                self.assertEqual(report['verdict'], 'incident')
+                self.assertEqual(report['family'], family)
+                self.assertEqual(report['workflow23']['diagnosis'], cause)
+                self.assertEqual(report['remediation']['status'], 'investigate')
+                self.assertNotIn('Untrusted context', json.dumps(report))
+                if cause:
+                    self.assertIn('reason=' + reason, report['sources23'][0]['detail'])
+                else:
+                    self.assertNotIn(reason, json.dumps(bundle))
+
+    def test_quota_in_nonfatal_warnings_does_not_create_an_incident(self):
+        doc = bq_document({'state': 'DONE', 'errors': [{'reason': 'quotaExceeded'}]})
+        report = investigate(prepare_intake(doc), lean='off')
+        self.assertEqual(report['verdict'], 'false_alarm')
+        self.assertIsNone(report['workflow23']['diagnosis'])
+        self.assertFalse(report['remediation']['executable'])
+
     def test_captured_job_status_and_nonfatal_warnings(self):
         for status, expected in (
                 ({'state': 'DONE'}, 'false_alarm'),
