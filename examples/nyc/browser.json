@@ -1,0 +1,14 @@
+{
+  "chrome": "151.0.7922.34",
+  "errors": [],
+  "external_requests": [],
+  "viewport": {
+    "width": 1440,
+    "height": 810
+  },
+  "revision": "eQMWvfgZ4bOWcv0C",
+  "review_simulated": true,
+  "read_only": true,
+  "source_sha256": "3dbfc55b9880c83878bf0b2e95bbf694358b96dc46500834f5dc3a6165bd02bb",
+  "unmodified": true
+}

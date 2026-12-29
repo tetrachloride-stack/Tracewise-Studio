@@ -1,0 +1,69 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "title": "Stale table with a missing upstream receipt",
+    "kind": "evidence-gap",
+    "note": "Simulated case. The monitor records an upstream block without the decisive attempt log."
+  },
+  "alert": {
+    "id": "raw-missing-receipt",
+    "component": "eta-freshness-monitor",
+    "at": "2026-12-28T08:57:00Z",
+    "title": "Stale table with a missing upstream receipt",
+    "severity": "high",
+    "lineage": [
+      {
+        "from": "dispatch-warehouse-load",
+        "to": "eta-freshness-monitor"
+      },
+      {
+        "from": "eta-freshness-monitor",
+        "to": "dispatch-planning-dashboard"
+      }
+    ],
+    "freshness": {
+      "sla_minutes": 30,
+      "lag_minutes": 57,
+      "downstream": [
+        "dispatch-planning-dashboard"
+      ],
+      "table": "projects/dispatch-demo/datasets/ops/tables/parcel_eta"
+    },
+    "metric": {
+      "name": "Parcel ETA freshness lag",
+      "unit": "minutes",
+      "baseline": 8,
+      "max": 30,
+      "value": 57
+    },
+    "target": {
+      "provider": "export",
+      "started_at": "2026-12-28T08:00:00Z"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "eta-sla-breach",
+          "case_id": "raw-missing-receipt",
+          "component": "eta-freshness-monitor",
+          "run_id": "dispatch-warehouse-refresh",
+          "at": "2026-12-28T08:56:00Z",
+          "observed_at": "2026-12-28T08:56:00Z",
+          "purpose": "failure",
+          "source": "Fixture freshness monitor",
+          "event": {
+            "attempt_id": "eta-attempt-a",
+            "operation_id": "check-eta-freshness",
+            "operation": "check-eta-freshness",
+            "status": "BLOCKED",
+            "blocked_by_operation_id": "write-eta-partition",
+            "detail": "The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+          }
+        }
+      ]
+    }
+  ]
+}

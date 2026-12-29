@@ -1,0 +1,2 @@
+id,timestamp,observed_at,component,run_id,attempt_id,operation_id,status,error_code,field,expected_type,actual_type,message
+scan-exec-18,2026-12-29T08:10:00Z,2026-12-29T08:11:00Z,scan-projection,morning-sort,retry-b,save-scans,FAILED,SCHEMA_MISMATCH,scanned_at,TIMESTAMP,STRING,The contract rejected the scanned_at column. Expected TIMESTAMP and received STRING.

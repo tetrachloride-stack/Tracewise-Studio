@@ -1,0 +1,85 @@
+{
+  "schema": "tracewise.intake.v1",
+  "alert": {
+    "id": "TLC-6e3dba2d",
+    "component": "taxi-passenger-totals",
+    "at": "2026-12-29T16:46:12.774Z",
+    "title": "Monthly passenger totals failed",
+    "target": {
+      "provider": "export",
+      "run_id": "local-1798562742451",
+      "started_at": "2026-12-29T16:45:44.121Z",
+      "attempt_id": "attempt-one",
+      "operation_id": "monthly-sum"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "component": "taxi-passenger-totals",
+          "run_id": "local-1798562742451",
+          "id": "footer-2023-01",
+          "at": "2026-12-29T16:45:44.201Z",
+          "observed_at": "2026-12-29T16:45:44.201Z",
+          "source": "Parquet footer 2023-01",
+          "purpose": "trace",
+          "event": {
+            "attempt_id": "attempt-one",
+            "operation_id": "monthly-sum",
+            "operation": "Read Parquet metadata",
+            "detail": "yellow_tripdata_2023-01.parquet declares passenger_count as DOUBLE."
+          }
+        },
+        {
+          "component": "taxi-passenger-totals",
+          "run_id": "local-1798562742451",
+          "id": "footer-2023-02",
+          "at": "2026-12-29T16:45:44.268Z",
+          "observed_at": "2026-12-29T16:45:44.268Z",
+          "source": "Parquet footer 2023-02",
+          "purpose": "trace",
+          "event": {
+            "attempt_id": "attempt-one",
+            "operation_id": "monthly-sum",
+            "operation": "Read Parquet metadata",
+            "detail": "yellow_tripdata_2023-02.parquet declares passenger_count as INT64."
+          }
+        },
+        {
+          "component": "taxi-passenger-totals",
+          "run_id": "local-1798562742451",
+          "id": "spark-failure",
+          "at": "2026-12-29T16:45:59.016Z",
+          "observed_at": "2026-12-29T16:45:59.060Z",
+          "source": "Spark 3.5.7 executor",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-one",
+            "operation_id": "monthly-sum",
+            "operation": "Aggregate monthly totals",
+            "status": "FAILED",
+            "error_code": "SCHEMA_MISMATCH",
+            "field": "passenger_count",
+            "expected_type": "DOUBLE",
+            "actual_type": "INT64",
+            "detail": "Parquet column cannot be converted. Column: [passenger_count], Expected: double, Found: INT64."
+          },
+          "review": {
+            "kind": "schema_mismatch",
+            "fields": {
+              "dataset": "yellow_taxi",
+              "column": "passenger_count",
+              "expected_type": "DOUBLE",
+              "actual_type": "INT64",
+              "repo": "local/tlc-reader",
+              "path": "reader.py",
+              "contract_revision": "rev-2e5e81df83"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

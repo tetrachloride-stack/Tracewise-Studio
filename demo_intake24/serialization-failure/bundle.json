@@ -1,0 +1,80 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Parcel overview publish failure",
+    "note": "Simulated task receipt for the local Dory advisory demo."
+  },
+  "alert": {
+    "id": "raw-serialization-failure",
+    "component": "dispatch-overview",
+    "at": "2026-12-28T09:00:00Z",
+    "metric": {
+      "name": "Publish job status",
+      "unit": "flag",
+      "value": 9,
+      "history": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "lineage": [],
+    "target": {
+      "provider": "export"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "overview-publish-failure",
+          "case_id": "raw-serialization-failure",
+          "run_id": "parcel-overview-morning",
+          "component": "dispatch-overview",
+          "at": "2026-12-28T08:58:00Z",
+          "observed_at": "2026-12-28T08:58:00Z",
+          "source": "Simulated worker terminal diagnostic",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "overview-attempt-a",
+            "operation_id": "publish-overview",
+            "operation": "Publish parcel overview",
+            "status": "FAILED",
+            "detail": "The worker returned a ParcelOverview object. The task failed while encoding the result as JSON because ParcelOverview is not JSON serializable."
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "dataset": "yellow_taxi",
+  "column": "passenger_count",
+  "reader_type": "DOUBLE",
+  "baseline": "yellow_tripdata_2023-01.parquet"
+}

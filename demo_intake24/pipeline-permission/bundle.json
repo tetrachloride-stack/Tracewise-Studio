@@ -1,0 +1,185 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "title": "Parcel ETA table missed its freshness target",
+    "kind": "synthetic",
+    "note": "Fictional logistics incident served from the local evidence snapshot."
+  },
+  "alert": {
+    "id": "raw-pipeline-permission",
+    "component": "eta-freshness-monitor",
+    "at": "2026-12-28T08:57:00Z",
+    "title": "Parcel ETA table missed its freshness target",
+    "severity": "high",
+    "lineage": [
+      {
+        "from": "dispatch-warehouse-load",
+        "to": "eta-freshness-monitor"
+      },
+      {
+        "from": "eta-freshness-monitor",
+        "to": "dispatch-planning-dashboard"
+      }
+    ],
+    "freshness": {
+      "sla_minutes": 30,
+      "lag_minutes": 57,
+      "downstream": [
+        "dispatch-planning-dashboard"
+      ],
+      "table": "projects/dispatch-demo/datasets/ops/tables/parcel_eta"
+    },
+    "metric": {
+      "name": "Parcel ETA freshness lag",
+      "unit": "minutes",
+      "baseline": 8,
+      "max": 30,
+      "value": 57
+    },
+    "target": {
+      "provider": "export",
+      "started_at": "2026-12-28T08:00:00Z"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "eta-sla-breach",
+          "case_id": "raw-pipeline-permission",
+          "component": "eta-freshness-monitor",
+          "run_id": "dispatch-warehouse-refresh",
+          "at": "2026-12-28T08:56:00Z",
+          "observed_at": "2026-12-28T08:56:00Z",
+          "purpose": "failure",
+          "source": "Fixture freshness monitor",
+          "event": {
+            "attempt_id": "eta-attempt-a",
+            "operation_id": "check-eta-freshness",
+            "operation": "check-eta-freshness",
+            "status": "BLOCKED",
+            "blocked_by_operation_id": "write-eta-partition",
+            "detail": "The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+          }
+        },
+        {
+          "id": "eta-write-denied",
+          "case_id": "raw-pipeline-permission",
+          "component": "dispatch-warehouse-load",
+          "run_id": "dispatch-warehouse-refresh",
+          "at": "2026-12-28T08:42:00Z",
+          "observed_at": "2026-12-28T08:42:00Z",
+          "purpose": "failure",
+          "source": "Fixture BigQuery Data Access Audit receipt",
+          "event": {
+            "attempt_id": "eta-attempt-a",
+            "operation_id": "write-eta-partition",
+            "operation": "write-eta-partition",
+            "status": "FAILED",
+            "grpc_status": 7,
+            "detail": "BigQuery denied the parcel ETA write for dispatch-loader. Denied bigquery.tables.updateData on projects/dispatch-demo/datasets/ops/tables/parcel_eta."
+          },
+          "review": {
+            "kind": "iam_denial",
+            "fields": {
+              "principal": "serviceAccount:dispatch-loader@dispatch-demo.iam.gserviceaccount.com",
+              "permission": "bigquery.tables.updateData",
+              "resource": "projects/dispatch-demo/datasets/ops/tables/parcel_eta",
+              "granted": false,
+              "policy_path": "infra/dispatch/eta_table_iam.tf",
+              "repo": "dispatch-team/dispatch-data-platform"
+            }
+          }
+        },
+        {
+          "id": "eta-policy-change",
+          "case_id": "raw-pipeline-permission",
+          "component": "dispatch-warehouse-load",
+          "run_id": "dispatch-warehouse-refresh",
+          "at": "2026-12-28T08:16:00Z",
+          "observed_at": "2026-12-28T08:16:00Z",
+          "purpose": "change",
+          "source": "Fixture infrastructure Git diff",
+          "event": {
+            "attempt_id": "eta-attempt-a",
+            "operation_id": "write-eta-partition",
+            "detail": "Revision f8c42e1 removed the dispatch-loader binding for parcel ETA updateData."
+          },
+          "review": {
+            "kind": "iam_change",
+            "fields": {
+              "principal": "serviceAccount:dispatch-loader@dispatch-demo.iam.gserviceaccount.com",
+              "permission": "bigquery.tables.updateData",
+              "resource": "projects/dispatch-demo/datasets/ops/tables/parcel_eta",
+              "before": "granted",
+              "after": "denied",
+              "repo": "dispatch-team/dispatch-data-platform",
+              "role": "projects/dispatch-demo/roles/parcelEtaWriter",
+              "path": "infra/dispatch/eta_table_iam.tf",
+              "revision": "f8c42e1",
+              "prior_revision": "policy-before-f8c42e1"
+            }
+          }
+        },
+        {
+          "id": "eta-prior-policy",
+          "case_id": "raw-pipeline-permission",
+          "component": "dispatch-warehouse-load",
+          "run_id": "dispatch-warehouse-refresh",
+          "at": "2026-12-28T08:04:00Z",
+          "observed_at": "2026-12-28T08:04:00Z",
+          "purpose": "change",
+          "source": "Fixture approved IAM policy export",
+          "event": {
+            "attempt_id": "eta-attempt-a",
+            "operation_id": "write-eta-partition",
+            "detail": "The approved prior target-specific custom role contains one permission for parcel ETA publication."
+          },
+          "review": {
+            "kind": "iam_prior_policy",
+            "fields": {
+              "principal": "serviceAccount:dispatch-loader@dispatch-demo.iam.gserviceaccount.com",
+              "permission": "bigquery.tables.updateData",
+              "resource": "projects/dispatch-demo/datasets/ops/tables/parcel_eta",
+              "role": "projects/dispatch-demo/roles/parcelEtaWriter",
+              "policy_revision": "policy-before-f8c42e1",
+              "approved": true,
+              "scope": "resource",
+              "inventory_complete": true,
+              "role_permissions": [
+                "bigquery.tables.updateData"
+              ]
+            }
+          }
+        },
+        {
+          "id": "eta-prior-success",
+          "case_id": "raw-pipeline-permission",
+          "component": "dispatch-warehouse-load",
+          "run_id": "dispatch-warehouse-refresh",
+          "at": "2026-12-28T08:09:00Z",
+          "observed_at": "2026-12-28T08:09:00Z",
+          "purpose": "change",
+          "source": "Fixture prior BigQuery successful execution receipt",
+          "event": {
+            "attempt_id": "eta-attempt-a",
+            "operation_id": "write-eta-partition",
+            "detail": "The prior scoped write finished successfully for the same principal and target."
+          },
+          "review": {
+            "kind": "iam_prior_success",
+            "fields": {
+              "principal": "serviceAccount:dispatch-loader@dispatch-demo.iam.gserviceaccount.com",
+              "permission": "bigquery.tables.updateData",
+              "resource": "projects/dispatch-demo/datasets/ops/tables/parcel_eta",
+              "prior_run_id": "dispatch-warehouse-healthy-baseline",
+              "operation_outcome": "SUCCEEDED",
+              "granted": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

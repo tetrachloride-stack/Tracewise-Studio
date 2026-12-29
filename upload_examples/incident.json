@@ -1,0 +1,24 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {"kind": "synthetic", "title": "Sort scan export rejected a new timestamp format"},
+  "alert": {
+    "id": "sort-scan-alert-17", "component": "scan-projection", "at": "2026-12-29T08:12:00Z",
+    "title": "Scan export failed", "target": {"provider": "export", "run_id": "morning-sort", "attempt_id": "retry-b", "operation_id": "save-scans"}
+  },
+  "sources": [{"kind":"records", "records":[
+    {
+      "id": "scan-contract-17", "component": "scan-projection", "run_id": "morning-sort",
+      "at": "2026-12-29T08:10:00Z", "observed_at": "2026-12-29T08:11:00Z",
+      "source": "Sample warehouse execution log", "purpose": "failure",
+      "event": {
+        "attempt_id":"retry-b", "operation_id":"save-scans", "operation":"save-scans", "status":"FAILED",
+        "detail":"The contract rejected the scanned_at column. Expected TIMESTAMP and received STRING.",
+        "error_code":"SCHEMA_MISMATCH", "field":"scanned_at", "expected_type":"TIMESTAMP", "actual_type":"STRING"
+      },
+      "review":{"kind":"schema_mismatch","fields":{
+        "dataset":"hub.scan_events", "column":"scanned_at","expected_type":"TIMESTAMP","actual_type":"STRING",
+        "repo":"sorting-team/scan-platform","path":"models/scan_projection.sql","contract_revision":"scans-v7"
+      }}
+    }
+  ]}]
+}

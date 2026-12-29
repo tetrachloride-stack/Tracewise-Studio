@@ -1,0 +1,39 @@
+{
+  "verified_at": "2026-12-29T16:50:31.224277+00:00",
+  "scope": "passenger_count",
+  "spark": "3.5.7",
+  "app": "local-1798563003965",
+  "baseline": {
+    "yellow_tripdata_2023-01.parquet": {
+      "rows": 3066766,
+      "nulls": 71743,
+      "total": 4080815.0
+    },
+    "yellow_tripdata_2023-02.parquet": {
+      "rows": 2913955,
+      "nulls": 76817,
+      "total": 3838214
+    }
+  },
+  "dry_run": {
+    "yellow_tripdata_2023-01.parquet": {
+      "rows": 3066766,
+      "nulls": 71743,
+      "total": 4080815.0
+    },
+    "yellow_tripdata_2023-02.parquet": {
+      "rows": 2913955,
+      "nulls": 76817,
+      "total": 3838214.0
+    }
+  },
+  "unchanged_round_trip": true,
+  "counts_match": true,
+  "totals_match": true,
+  "input_rows": 5980721,
+  "new_nulls": 0,
+  "rows_lost": 0,
+  "output_rows": 5980721,
+  "source_writes": 0,
+  "production_changes": 0
+}

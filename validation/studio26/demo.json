@@ -1,0 +1,31 @@
+{
+  "passed": 20,
+  "checks": [
+    "loopback and input checks",
+    "live SQLite rejection",
+    "Lean and human review",
+    "three matching exports",
+    "note masking",
+    "duplicate review blocked",
+    "SQLite unchanged after review",
+    "healthy input cleared",
+    "approval without proposal blocked",
+    "rejection recorded",
+    "IAM restricted repair verified",
+    "overbroad grant blocked",
+    "withdrawal retains diagnosis",
+    "withdrawal blocks approval",
+    "stale review and export blocked",
+    "send back with escaped note",
+    "restore requires new review",
+    "IAM fixture unchanged",
+    "concurrent decisions serialized",
+    "session recovery"
+  ],
+  "gpu": false,
+  "cloud_calls": 0,
+  "changes_applied": 0,
+  "lean": "4.37.1",
+  "sqlite": "SQLite 3.55.0",
+  "temporary_databases_removed": true
+}

@@ -1,0 +1,29 @@
+/* Local incident reports share the Studio type, color and panel system. */
+.imported, dialog h2, dialog .detail, .entry div:nth-child(2){overflow-wrap:anywhere;min-width:0}
+.imported .title h1,.imported .meta span,.imported button,.imported .record strong,.imported .toolstep>div,.imported .instruction>span,.imported .option>div{min-width:0}
+.imported .lead .refs,.imported .plan .refs,.imported .review .refs{display:flex;flex-wrap:wrap;gap:7px 15px;margin:12px 0 20px}
+.imported .cite{max-width:100%}
+.imported .lead .smallrow{margin-top:20px;padding-top:14px;border-top:1px solid var(--border);flex-wrap:wrap}
+.imported .instruction b{flex-basis:98px}
+.imported .import-path{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:14px;margin:19px 0;padding:17px 20px;border-radius:13px;background:linear-gradient(106deg,#f4f8ff,#eef4ff)}
+.imported .import-path>div{display:grid;align-items:center;grid-template-columns:20px minmax(0,1fr);gap:6px 8px}
+.imported .import-path span{color:var(--muted);font-size:13px}
+.imported .import-path svg{color:var(--blue)}
+.imported .import-path b{grid-column:2;font:600 14px/1.45 var(--mono)}
+.imported .import-notes{margin-top:17px;padding:15px 19px;background:#fff9ed;border:1px solid #f7e9c5;border-radius:12px}
+.imported .import-notes h3{font-size:15px;line-height:1.3;color:#87520b;letter-spacing:0}
+.imported .import-notes ul{margin:8px 0 0;padding-left:18px;color:#715531;font-size:14px;line-height:1.47}
+.imported .import-notes li+li{margin-top:6px}
+.imported .record .across{flex-wrap:wrap}
+.imported .source-id{font:12px/1.4 var(--mono);color:var(--blue);margin-top:8px}
+.imported .preview-heading{margin-top:22px}
+.imported .preview-heading+.hint{margin-top:6px}
+.imported .plan .options{margin-bottom:18px}
+.imported .summary .kv b{line-height:1.35}
+.imported .toolrow{flex-wrap:wrap}
+@media(max-width:650px){
+ .imported .instruction{display:grid;gap:3px}
+ .imported .import-notes,.imported .import-path{padding:13px 15px}
+ .imported .kv .trace{white-space:normal;text-align:right}
+ .imported .tabs button{overflow-wrap:normal}
+}

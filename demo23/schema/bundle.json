@@ -1,0 +1,98 @@
+{
+  "meta": {
+    "title": "Parcel timestamp contract failure",
+    "kind": "schema",
+    "note": "Simulated contract mismatch with a captured producer mapping and version."
+  },
+  "alert": {
+    "id": "eta-contract",
+    "run_id": "dispatch-warehouse-refresh",
+    "component": "eta-freshness-monitor",
+    "at": "2026-12-28T08:57:00Z",
+    "title": "Parcel timestamp contract failure",
+    "severity": "high",
+    "lineage": [
+      {
+        "from": "dispatch-warehouse-load",
+        "to": "eta-freshness-monitor"
+      },
+      {
+        "from": "eta-freshness-monitor",
+        "to": "dispatch-planning-dashboard"
+      }
+    ],
+    "pipeline_scope": {
+      "attempt_id": "eta-attempt-a",
+      "operation_id": "check-eta-freshness",
+      "started_at": "2026-12-28T08:00:00Z"
+    },
+    "freshness": {
+      "sla_minutes": 30,
+      "lag_minutes": 57,
+      "downstream": [
+        "dispatch-planning-dashboard"
+      ],
+      "table": "projects/dispatch-demo/datasets/ops/tables/parcel_eta"
+    },
+    "metric": {
+      "name": "Parcel ETA freshness lag",
+      "unit": "minutes",
+      "baseline": 8,
+      "max": 30,
+      "value": 57
+    }
+  },
+  "records": [
+    {
+      "id": "eta-sla-breach",
+      "case_id": "eta-contract",
+      "component": "eta-freshness-monitor",
+      "run_id": "dispatch-warehouse-refresh",
+      "at": "2026-12-28T08:56:00Z",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "purpose": "failure",
+      "source": "Fixture freshness monitor",
+      "event": {
+        "attempt_id": "eta-attempt-a",
+        "operation_id": "check-eta-freshness",
+        "operation": "check-eta-freshness",
+        "status": "BLOCKED",
+        "blocked_by_operation_id": "write-eta-partition",
+        "detail": "The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+      }
+    },
+    {
+      "id": "eta-map-schema",
+      "case_id": "eta-contract",
+      "component": "dispatch-warehouse-load",
+      "run_id": "dispatch-warehouse-refresh",
+      "at": "2026-12-28T08:42:00Z",
+      "observed_at": "2026-12-28T08:42:00Z",
+      "purpose": "failure",
+      "source": "Fixture schema contract export and producer mapping",
+      "event": {
+        "attempt_id": "eta-attempt-a",
+        "operation_id": "write-eta-partition",
+        "operation": "write-eta-partition",
+        "status": "FAILED",
+        "detail": "The contract rejected the arrival_ts column. Expected TIMESTAMP and received STRING.",
+        "error_code": "SCHEMA_MISMATCH",
+        "field": "arrival_ts",
+        "expected_type": "TIMESTAMP",
+        "actual_type": "STRING"
+      },
+      "review": {
+        "kind": "schema_mismatch",
+        "fields": {
+          "dataset": "ops.parcel_eta",
+          "column": "arrival_ts",
+          "expected_type": "TIMESTAMP",
+          "actual_type": "STRING",
+          "repo": "dispatch-team/dispatch-data-platform",
+          "path": "transforms/parcel/eta_projection.sql",
+          "contract_revision": "eta-contract-v4"
+        }
+      }
+    }
+  ]
+}

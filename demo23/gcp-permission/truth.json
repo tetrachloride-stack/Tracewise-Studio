@@ -1,0 +1,15 @@
+{
+  "id": "stale-parcel-eta",
+  "expected_verdict": "incident",
+  "expected_mechanism": "permission_denied",
+  "observed_cause": "permission_denied",
+  "required_evidence": [
+    "eta-sla-breach",
+    "eta-write-denied",
+    "eta-policy-change"
+  ],
+  "expected_action": "proposed",
+  "expected_remediation_status": "proposed",
+  "scenario_origin": "synthetic",
+  "note": "Fictional demo. The linked write audit receipt shows a table-specific denial and the earlier aligned Git change removed the previous scoped permission."
+}

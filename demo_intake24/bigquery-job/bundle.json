@@ -1,0 +1,43 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "title": "Native BigQuery job alert",
+    "note": "Rehearsal capture of the BigQuery Job API response shape"
+  },
+  "alert": {
+    "id": "bigquery-warehouse-alert",
+    "title": "BigQuery | parcel freshness",
+    "component": "parcel-warehouse",
+    "at": "2026-12-28T09:00:00Z",
+    "target": {
+      "provider": "bigquery",
+      "project_id": "parcel-rehearsal",
+      "job_id": "eta-load-509",
+      "location": "US"
+    }
+  },
+  "sources": [
+    {
+      "kind": "bigquery_job",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "data": {
+        "jobReference": {
+          "projectId": "parcel-rehearsal",
+          "jobId": "eta-load-509",
+          "location": "US"
+        },
+        "statistics": {
+          "creationTime": "1798447200000",
+          "startTime": "1798447210000",
+          "endTime": "1798447320000"
+        },
+        "status": {
+          "state": "DONE",
+          "errorResult": {
+            "reason": "accessDenied"
+          }
+        }
+      }
+    }
+  ]
+}

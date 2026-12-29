@@ -1,0 +1,37 @@
+{
+  "spark": "3.5.7",
+  "application_id": "local-1798562742451",
+  "started_at": "2026-12-29T16:45:44.121Z",
+  "files": [
+    {
+      "name": "yellow_tripdata_2023-01.parquet",
+      "sha256": "32df6f67578fa86c484a6b5ef23a5281992ff085521082340b0f9e5889e9a572",
+      "row_count": 3066766,
+      "field": "passenger_count",
+      "type": "DOUBLE",
+      "read_at": "2026-12-29T16:45:44.201Z"
+    },
+    {
+      "name": "yellow_tripdata_2023-02.parquet",
+      "sha256": "4809e6aaac64f05a62d16a25d55713be1537ad64fc261e895eaf2d2120fe750a",
+      "row_count": 2913955,
+      "field": "passenger_count",
+      "type": "INT64",
+      "read_at": "2026-12-29T16:45:44.268Z"
+    }
+  ],
+  "reader": {
+    "dataset": "yellow_taxi",
+    "column": "passenger_count",
+    "reader_type": "DOUBLE",
+    "baseline": "yellow_tripdata_2023-01.parquet"
+  },
+  "contract_sha256": "2e5e81df83cf7eceb5478bac655c3a3e95fcb28f14ba12b8828e765af426cb3d",
+  "reader_sha256": "ea3710ecf6b60cc297154d3ef2a68bd8bb40047563259dfb20a330957fc11971",
+  "ended_at": "2026-12-29T16:45:59.016Z",
+  "observed_at": "2026-12-29T16:45:59.060Z",
+  "state": "FAILED",
+  "error": "[passenger_count], Expected: double, Found: INT64",
+  "bad_file": "yellow_tripdata_2023-02.parquet",
+  "raw_type": "Py4JJavaError"
+}

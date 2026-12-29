@@ -1,0 +1,64 @@
+{
+  "meta": {
+    "title": "Fresh table after successful load",
+    "kind": "healthy",
+    "note": "Simulated control. The selected freshness check completed within its SLA."
+  },
+  "alert": {
+    "id": "on-time-parcel-eta",
+    "run_id": "dispatch-warehouse-refresh",
+    "component": "eta-freshness-monitor",
+    "at": "2026-12-28T08:57:00Z",
+    "title": "Fresh table after successful load",
+    "severity": "high",
+    "lineage": [
+      {
+        "from": "dispatch-warehouse-load",
+        "to": "eta-freshness-monitor"
+      },
+      {
+        "from": "eta-freshness-monitor",
+        "to": "dispatch-planning-dashboard"
+      }
+    ],
+    "pipeline_scope": {
+      "attempt_id": "eta-attempt-a",
+      "operation_id": "check-eta-freshness",
+      "started_at": "2026-12-28T08:00:00Z"
+    },
+    "freshness": {
+      "sla_minutes": 30,
+      "lag_minutes": 11,
+      "downstream": [
+        "dispatch-planning-dashboard"
+      ],
+      "table": "projects/dispatch-demo/datasets/ops/tables/parcel_eta"
+    },
+    "metric": {
+      "name": "Parcel ETA freshness lag",
+      "unit": "minutes",
+      "baseline": 8,
+      "max": 30,
+      "value": 11
+    }
+  },
+  "records": [
+    {
+      "id": "eta-sla-pass",
+      "case_id": "on-time-parcel-eta",
+      "component": "eta-freshness-monitor",
+      "run_id": "dispatch-warehouse-refresh",
+      "at": "2026-12-28T08:56:00Z",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "purpose": "failure",
+      "source": "Fixture freshness monitor",
+      "event": {
+        "attempt_id": "eta-attempt-a",
+        "operation_id": "check-eta-freshness",
+        "operation": "check-eta-freshness",
+        "status": "SUCCESS",
+        "detail": "The parcel ETA partition was published and freshness is within the SLA."
+      }
+    }
+  ]
+}

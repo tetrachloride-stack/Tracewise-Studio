@@ -1,0 +1,19 @@
+{
+  "decision": "approve",
+  "at": "2026-12-29T16:49:48+00:00",
+  "revision": "eQMWvfgZ4bOWcv0C",
+  "note": "Staging only. Check both months for row loss, new nulls and changed totals.",
+  "applied": false,
+  "studio_authorization": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": true,
+    "authorized": true,
+    "has_claim": true,
+    "advice_supported": true,
+    "citations_bound": true,
+    "missing": [],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "2264f85694815d4011888e595ca3b08b05362b8d15dd1a04862facb26d89d2e3"
+  }
+}

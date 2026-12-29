@@ -1,0 +1,153 @@
+1
+00:00:00,360 --> 00:00:04,232
+Why would a taxi pipeline fail just by
+adding one more month of data?
+
+2
+00:00:04,596 --> 00:00:07,064
+We reproduced a documented Spark failure
+
+3
+00:00:07,078 --> 00:00:10,601
+using nearly six million real New York City
+trip records.
+
+4
+00:00:11,015 --> 00:00:14,503
+In Tracewise, I'll upload the incident
+report from that run.
+
+5
+00:00:15,067 --> 00:00:17,189
+The report includes both file schemas
+
+6
+00:00:17,203 --> 00:00:19,729
+and a structured version of the Spark
+error.
+
+7
+00:00:20,143 --> 00:00:23,791
+Tracewise checks which evidence belongs to
+this run.
+
+8
+00:00:23,805 --> 00:00:26,468
+Dory compares explanations on the CPU.
+
+9
+00:00:26,662 --> 00:00:28,038
+We've shortened the wait.
+
+10
+00:00:28,602 --> 00:00:31,268
+The passenger_count column changed type.
+
+11
+00:00:31,282 --> 00:00:33,211
+Our reader expected a double,
+
+12
+00:00:33,225 --> 00:00:35,823
+but February supplied a 64-bit integer.
+
+13
+00:00:36,257 --> 00:00:39,876
+Dory picked the same explanation and cited
+the Spark failure.
+
+14
+00:00:39,890 --> 00:00:41,900
+It never saw the engine's ranking.
+
+15
+00:00:42,434 --> 00:00:46,498
+The timeline separates what happened in
+Spark from what the agent checked.
+
+16
+00:00:47,012 --> 00:00:50,500
+Here are both Parquet schemas. Let’s
+inspect the Spark error.
+
+17
+00:00:50,894 --> 00:00:53,123
+The column name and both types match.
+
+18
+00:00:53,887 --> 00:00:56,724
+Run details show the actual model call,
+
+19
+00:00:56,738 --> 00:00:59,210
+token counts, and zero GPU layers.
+
+20
+00:01:00,014 --> 00:01:03,907
+The proposal is to align the mapping with
+the type our reader expects.
+
+21
+00:01:04,101 --> 00:01:06,818
+A careless conversion could introduce
+nulls.
+
+22
+00:01:06,832 --> 00:01:09,424
+The plan includes validation and rollback.
+
+23
+00:01:09,918 --> 00:01:14,814
+Lean 4.37.1 checks the evidence links and
+approval rules.
+
+24
+00:01:15,268 --> 00:01:19,417
+I’ll demonstrate the human review step by
+limiting approval to staging.
+
+25
+00:01:19,741 --> 00:01:24,360
+First, check for lost rows, new nulls, and
+changes in passenger totals.
+
+26
+00:01:25,924 --> 00:01:28,537
+Approval recorded. No changes applied.
+
+27
+00:01:28,951 --> 00:01:33,101
+Export the decision, the supporting
+evidence, and the investigation trace.
+
+28
+00:01:34,565 --> 00:01:37,278
+Could that approval survive missing
+evidence?
+
+29
+00:01:37,292 --> 00:01:40,005
+We removed the cited Spark error from a
+copy.
+
+30
+00:01:40,019 --> 00:01:41,338
+Lean blocked the plan.
+
+31
+00:01:41,852 --> 00:01:45,085
+We also tested the mapping in a separate
+Spark process.
+
+32
+00:01:45,099 --> 00:01:46,620
+Both months load together.
+
+33
+00:01:47,084 --> 00:01:49,910
+All 5.98 million rows are accounted for,
+
+34
+00:01:49,924 --> 00:01:53,601
+with no new nulls and no change in
+passenger totals.

@@ -1,0 +1,8 @@
+# Preserve the captured bytes, including hashes in Lean and exported evidence.
+* -text
+*.png binary
+*.ttf binary
+*.pdf binary
+*.mp4 binary
+examples/nyc/** -text
+proof/*.lean -text

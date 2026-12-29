@@ -1,0 +1,40 @@
+{
+  "features": [
+    "strength",
+    "separation",
+    "mechanism",
+    "multi_source",
+    "active",
+    "history_only",
+    "weak_symptom",
+    "strict_link"
+  ],
+  "weights": [
+    -0.412272299,
+    0.220162702,
+    0.873692282,
+    0.108064648,
+    -0.270142334,
+    0.16366295,
+    0.406663195,
+    -1.026055498,
+    0.0
+  ],
+  "method": "Ridge sigmoid. Each historical cohort has mass 40. Penalty 2, intercept penalty 0.25.",
+  "group_folds": 5,
+  "evaluation": "Top candidate family, conditioned on a candidate. No Qwen. Historical development only.",
+  "development": {
+    "synthetic12": {
+      "n": 436,
+      "out_of_fold_brier": 0.212844
+    },
+    "public13": {
+      "n": 38,
+      "out_of_fold_brier": 0.240661
+    },
+    "public14": {
+      "n": 47,
+      "out_of_fold_brier": 0.217934
+    }
+  }
+}

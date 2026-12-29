@@ -1,0 +1,200 @@
+{
+ "scalar": {
+  "cnn": {
+   "first": [
+    "cnn",
+    1.5,
+    2
+   ],
+   "mode": "solo",
+   "quiet": 64,
+   "second": null
+  },
+  "external": {
+   "first": [
+    "past",
+    0.2,
+    1
+   ],
+   "mode": "or",
+   "quiet": 24,
+   "second": [
+    "v08",
+    0.5,
+    1
+   ]
+  },
+  "pca": {
+   "first": [
+    "pca",
+    1.5,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 24,
+   "second": null
+  },
+  "safari": {
+   "first": [
+    "safari",
+    0.9999,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 64,
+   "second": null
+  },
+  "safari90": {
+   "first": [
+    "safari",
+    0.9,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 6,
+   "second": null
+  },
+  "v08": {
+   "first": [
+    "v08",
+    0.5,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 0,
+   "second": null
+  },
+  "v09": {
+   "first": [
+    "v08",
+    0.5,
+    1
+   ],
+   "mode": "or",
+   "quiet": 64,
+   "second": [
+    "safari",
+    0.99999999,
+    1
+   ]
+  },
+  "v16": {
+   "first": [
+    "scalar16",
+    0.5,
+    1
+   ],
+   "mode": "or",
+   "quiet": 64,
+   "second": [
+    "safari",
+    0.99999999,
+    1
+   ]
+  }
+ },
+ "server": {
+  "art_tuned": {
+   "first": [
+    "art",
+    0.31748599,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 64,
+   "second": null
+  },
+  "cnn": {
+   "first": [
+    "cnn",
+    2.0,
+    2
+   ],
+   "mode": "solo",
+   "quiet": 64,
+   "second": null
+  },
+  "external": {
+   "first": [
+    "art",
+    0.8,
+    1
+   ],
+   "mode": "or",
+   "quiet": 64,
+   "second": [
+    "cnn",
+    2.0,
+    2
+   ]
+  },
+  "pca": {
+   "first": [
+    "pca",
+    3.0,
+    2
+   ],
+   "mode": "solo",
+   "quiet": 64,
+   "second": null
+  },
+  "safari": {
+   "first": [
+    "safari",
+    0.9999,
+    4
+   ],
+   "mode": "solo",
+   "quiet": 64,
+   "second": null
+  },
+  "safari90": {
+   "first": [
+    "safari",
+    0.9,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 6,
+   "second": null
+  },
+  "sensitive": {
+   "first": [
+    "v08",
+    0.5,
+    1
+   ],
+   "mode": "or",
+   "quiet": 24,
+   "second": [
+    "pca",
+    4.5,
+    2
+   ]
+  },
+  "v08": {
+   "first": [
+    "v08",
+    0.5,
+    1
+   ],
+   "mode": "solo",
+   "quiet": 0,
+   "second": null
+  },
+  "v09": {
+   "first": [
+    "cnn",
+    2.0,
+    2
+   ],
+   "mode": "confirm",
+   "quiet": 64,
+   "second": [
+    "v08",
+    0.5,
+    1
+   ]
+  }
+ }
+}

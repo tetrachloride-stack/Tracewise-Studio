@@ -1,0 +1,8 @@
+{
+  "ready": true,
+  "studio": "2.6.0",
+  "lean": "4.37.1",
+  "model": "Dory 2.0 4B",
+  "read_only": true,
+  "gpu": false
+}

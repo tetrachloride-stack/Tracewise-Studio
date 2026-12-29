@@ -1,0 +1,62 @@
+access	permission_denied	denied access / forbidden / HTTP 403	denied|forbidden|403|privilege	permission|access|request|resource|role|http
+access	authentication_failed	authentication refused or required credential missing	unauthenticated|unauthorized|401|invalid|missing|required|expired	token|credential|keytab|authentication|login|http|api key|certificate
+access	tls_certificate_failure	TLS certificate verification failed	certificate|tls|ssl	verify|expired|trust|invalid|self signed
+api	tls_hostname_mismatch	certificate does not match the requested hostname	certificate|tls|ssl	hostname|subject alternative|does not match
+api	upstream_host_unreachable	host cannot be resolved or reached	unknownhost|nxdomain|no route|dns|resolve|name resolution	host|domain|address|route|network
+api	upstream_connection_refused	the remote connection was refused	refused|econnrefused	connection|socket|connect|port
+api	http_upstream_failure	remote HTTP service returned an error	502|503|504|500|bad gateway|service unavailable	http|upstream|request|response
+api	rate_limited	the server limited the request rate	429|too many requests|throttl|rate limit	request|traffic|http|rate
+api	job_status_poll_failure	failed to retrieve the status of a remote job	status|poll|jobs/get|job state	failed|error|unable|timeout
+cloud	provider_quota_exceeded	cloud service rejected a request at its quota	quota|resourceexhausted	exceed|limit|exhaust|insufficient
+config	memory_exhaustion	the runtime ran out of memory	outofmemory|out of memory|heap space	memory|heap|allocat|kill
+config	resource_budget_exceeded	observed resource usage passed an enforced limit	limit|quota|budget	exceeded|overrun|exhausted
+config	accelerator_unavailable	no accelerator was available during initialization	gpu|cuda|hip|rocm|accelerator|device	no available|not found|not available|no device|are available|detected|unavailable
+config	connection_not_defined	the requested connection identifier is absent	conn_id|connection id|connection lookup|connection|connectionnotfound	not defined|not found|undefined|missing|does not exist
+config	missing_kubeconfig_context	Kubernetes client cannot find its requested kubeconfig context	kubeconfig|kube-config|current-context	context|missing|required|expected key|not found
+config	dependency_resolution_failure	package, module or artifact resolution failed	artifact|dependency|module|package|classnotfound|plugin|classpath|wheel|library	not found|could not|unresolved|unable|failed|cannot|no module
+config	dependency_policy_violation	dependencies violate an enforced package policy	 enforcer|dependencyconvergence|dependency convergence|banned dependencies|vulnerability	convergence|violation|threshold|rejected|conflict|banned|failed
+config	runtime_incompatibility	the loaded bytecode, runtime or toolchain version is incompatible	unsupportedclassversion|incompatible|bytecode|unsupported|invalid target release	java|runtime|version|release|toolchain
+config	missing_toolchain	no matching required toolchain was available	toolchain|jdk|interpreter|compiler	not found|no toolchain|missing|cannot|could not
+config	maven_bootstrap_unsupported_operation	Maven launcher failed during project bootstrap	maven|pom|launcher	unsupportedoperationexception|unsupported operation
+config	missing_project_file	required project manifest or build file was absent	pom|manifest|project file|build file|project descriptor	missing|no pom|not found|does not exist|no such file
+config	command_not_found	the process could not find the required executable	command not found|executable file not found|no such executable|exit code 127	command|executable|shell|not found
+config	file_not_found	the process could not open a required local file	filenotfound|no such file|file not found|no such path	path|file|directory|open
+config	invalid_file_path	the filesystem rejected the path syntax	invalid file|invalidpath|invalid path|illegal char	path|directory|file|name
+config	path_already_exists	a create operation found an existing file or directory	already exists|fileexistserror|eexist	path|file|directory|create
+config	disk_space_exhausted	the destination ran out of disk space	enospc|no space left|disk full	disk|space|device|write
+config	branch_revision_unavailable	Git could not resolve the requested branch or revision	ref|revision|branch|tree	unknown|not found|could not|unable|bad revision
+config	pull_request_not_mergeable	the source merge reported a conflict	merge|pull request	conflict|unmergeable|not mergeable
+config	xml_depth_limit_exceeded	XML parser measured element depth above its limit	xml|saxparseexception|jaxp	depth|nesting|limit
+config	json_depth_limit_exceeded	JSON parser measured nesting depth above its limit	json|jsonparseexception|jsonreaderexception	depth|nesting|limit
+config	yaml_depth_limit_exceeded	YAML parser measured nesting depth above its limit	yaml|yamlparseexception	depth|nesting|limit
+code	test_failure	a test runner reported an uncaught error	test|junit|pytest|surefire	failure|failed|errors
+code	assertion_mismatch	the test output differed from the expected value	assert|assertionerror|failed test	actual|expected|got|mismatch
+code	test_condition_timeout	a test condition or fork timed out	test|surefire|junit|pytest|awaitility	timed out|timeout|deadline
+code	compiler_diagnostic	compiler rejected source code or symbols	compile|javac|cannot find symbol|unresolved reference|compiler	error|cannot find|failed|unresolved|undeclared
+code	format_check_failed	formatter rejected source formatting	format|style|lint|black|prettier	violation|failed|not formatted|would reformat
+code	complexity_limit_exceeded	static analyzer measured complexity over its limit	complexity|cyclomatic	limit|threshold|exceed|maximum
+code	unexpected_keyword_argument	call rejected an unexpected named argument	keyword argument|parameter|kwarg|constructor	unexpected|unknown|rejected|invalid|not supported
+code	argument_type_mismatch	call rejected an argument of the wrong type	typeerror|argument|parameter|expected type	type|expected|required|cannot accept
+code	field_type_mismatch	assigned value is incompatible with a field type	classcastexception|field|cast|assignment	cannot cast|could not accept|requires|incompatible|type
+code	object_stream_decode_failure	the runtime rejected a serialized object stream	streamcorruptedexception|optionaldataexception|invalidclassexception	stream|serializ|decode|read
+quality	truncated_pickle_data	pickle decoder received truncated data	unpickl|pickle	truncat|unexpected end|eof
+quality	duplicate_map_key	map construction rejected a repeated key	map|dictionary	duplicat|already has an entry|repeated key
+quality	empty_input_tables	a data check reported empty input tables	tables|dataset|input|partition	all empty|are empty|zero rows|empty table|no rows
+quality	duplicate_revisions	uniqueness check rejected duplicate revisions	revision|record|rows	duplicate|repeated|non unique
+quality	record_length_mismatch	record length differs from the data contract	record|frame|payload|packet	length|size|short|truncated
+schema	schema_mismatch	data failed validation against the required schema	schema|field|required properties	type|mismatch|missing|required|invalid|does not match
+schema	missing_required_field	required field is absent	field|attribute|column|key	missing|required|not found|no such
+pipeline	task_timeout	task exceeded its execution deadline	task|operation|job|process|execution	timed out|timeout|deadline
+pipeline	process_terminated	process received a termination signal	sigterm|sigkill|sigint|signal	killed|terminated|exit|received
+pipeline	input_file_missing	a pipeline read could not find its input data file	parquet|avro|dataset|partition|input file|source file	filenotfound|not found|does not exist|no such file
+pipeline	task_result_read_failure	failed to retrieve or deserialize a task result	task result|task output|result retrieval	read|getting|fetch|serializ|exception
+pipeline	node_heartbeat_timeout	executor or worker heartbeat expired	executor|worker|node	heartbeat|lost heartbeat|heartbeat timed out
+pipeline	executor_state_mismatch	scheduler and executor disagree about task state	scheduler|executor|state	mismatch|running|still queued|reported
+pipeline	zombie_task_detected	scheduler identified a zombie task instance	zombie task|detected as a zombie|zombie job	scheduler|task|heartbeat|marked
+pipeline	record_fetch_timeout	consumer ran out of time fetching one broker record	deadline|timed out|timeout|exceeded	record|offset|kafka|consumer|broker|fetch
+sql	database_closed	database was closed during the operation	database|jdbc|connection|h2	closed|shutdown
+sql	lock_deadlock	database reports a deadlock between transactions	deadlock|40p01	sql|database|transaction|lock
+sql	lock_contention	the database could not acquire a lock within the wait limit	lock|lock timeout|lock not available	timeout|wait|could not|unavailable
+sql	unique_constraint_violation	database rejected duplicate value under a unique constraint	unique|uniqueviolation|23505	duplicate|constraint|violat
+sql	query_canceled	the database canceled this query	statement|query|57014	cancel|interrupt
+sql	syntax_error	SQL query parser rejected the syntax	sql|query|42601	syntax|parse|unexpected

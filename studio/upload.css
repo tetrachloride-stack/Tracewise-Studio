@@ -1,0 +1,46 @@
+.copy .actions {gap:12px}
+.entry div {min-width:0}
+.entry p,dialog pre{overflow-wrap:anywhere}
+dialog:has(#upload){width:min(568px,94vw);max-height:min(93dvh,880px);padding:27px 29px}
+#upload .sub{font-size:14px;margin:7px 0 17px}
+.ways{display:flex;gap:4px;padding:4px;border-radius:11px;background:#eff3f9;margin-bottom:16px}
+.ways button{justify-content:center;border-radius:8px;flex:1;font-size:14px;min-height:34px;color:#51627b;font-weight:600}
+.ways button[aria-pressed=true]{background:white;box-shadow:0 1px 5px #162e6414;color:var(--blue)}
+#drop{justify-content:center;flex-direction:column;gap:7px;width:100%;border:1.5px dashed #a7bff4;border-radius:14px;background:#f5f9ff;padding:24px 8px;transition:.2s}
+#drop .ico{background:#e3edff;color:var(--blue);margin-bottom:6px}
+#drop.over,#drop:hover{border-color:var(--blue);background:#edf4ff}
+#drop strong{font-size:15px;line-height:1.35;letter-spacing:-.015em}
+#drop strong span{color:var(--blue)}
+#drop small,.limits,.samples,.import-end>span{color:var(--muted);font-size:13px}
+#drop.short{flex-direction:row;padding:13px}
+#drop.short .ico{width:24px;height:24px;margin:0;background:transparent}
+#drop.short .ico svg{width:18px}
+#drop.short small{display:none}
+#paste label{display:flex;align-items:center;gap:12px;font-size:14px;color:var(--muted)}
+#input-format{border:1px solid var(--border);border-radius:7px;background:white;color:var(--ink);font:inherit;padding:6px}
+#paste-data{margin:10px 0 0;font:13px/1.55 var(--mono);min-height:100px}
+#upload .limits{text-align:center;margin:10px 0}
+#input-state,#input-error{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
+#input-error{background:#fff2ef;border:1px solid #ffdfd7;border-radius:10px;color:#ac3822;padding:12px 14px}
+.selected-file{border:1px solid var(--border);padding:14px;border-radius:12px}
+.selected-file .across,.metric-panel .across{flex-wrap:wrap}
+.selected-file strong{font-size:15px;color:var(--ink);flex:1;min-width:120px}
+.selected-file p{margin:5px 0 0}
+.selected-file pre{margin:9px 0 0;padding:9px;max-height:79px;overflow:auto;font-size:12px}
+.selected-file .scope-note{color:#87520b;margin-top:8px}
+.samples{display:flex;flex-wrap:wrap;gap:8px 17px;margin:17px 0 14px}
+.samples a{gap:4px;color:var(--blue);font-weight:600}
+.samples a:hover{text-decoration:underline}
+.filehelp{font-size:13px;color:var(--muted)}
+.filehelp summary{cursor:pointer;font-weight:600;line-height:1.6}
+.filehelp p{margin:7px 0}
+.import-end{display:flex;align-items:center;justify-content:space-between;gap:11px;margin-top:19px;border-top:1px solid var(--border);padding-top:18px}
+.import-end>span {display:flex;gap:6px;align-items:center}
+.btn.link.forget{margin-top:19px;color:#a63822}
+.metric-panel{border-radius:12px;background:#f7faff;border:1px solid var(--border);padding:16px 20px;margin-top:20px}
+.metric-panel svg{width:100%;display:block;margin-block:9px}
+.metric-panel p{font-size:13px}
+@media(max-width:990px){.copy .btn.large{padding-inline:15px;gap:7px;font-size:14px}.copy .actions{gap:8px}}
+@media(max-width:650px){dialog:has(#upload){padding:20px}.copy .btn.large{padding-inline:13px}.import-end{flex-wrap:wrap}.samples{gap:8px 11px}.import-end>span{font-size:12px}.import-end button{min-height:41px}#drop strong{font-size:14px}}
+@media(max-width:415px){.copy .actions .btn{padding-inline:10px;gap:6px;font-size:13.5px}.import-end button{width:100%}.import-end{justify-content:center}.samples{font-size:12px}.samples>a svg{display:none}}
+@media(max-width:347px){.copy .actions .btn{font-size:13px;padding-inline:9px}.copy .actions .btn svg{width:16px}}

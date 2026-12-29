@@ -1,0 +1,22 @@
+{
+  "method": "Removed the cited source from a separate copy of sources23. Re-evaluated with native Lean and retried the original approval.",
+  "removed": "spark-failure",
+  "original_decision_reproduced": true,
+  "stale_decision_denied": true,
+  "gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": true,
+    "advice_supported": false,
+    "citations_bound": false,
+    "missing": [
+      "A verified repair with its supporting evidence is required.",
+      "Every repair citation must resolve to a retrieved record.",
+      "The model review did not establish a supported selection."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "990944b34e1bf02a1186e7058b02d4069ce59ba19a2b4af98163f6c8e120e11a"
+  }
+}
