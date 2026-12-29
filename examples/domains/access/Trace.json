@@ -1,0 +1,264 @@
+{
+  "release": "2.4.7",
+  "case_id": "hub-alert-05",
+  "cutoff": "2026-12-28T10:05:00Z",
+  "scope": {
+    "attempt_id": "attempt-b",
+    "operation_id": "read-manifest"
+  },
+  "verdict": "incident",
+  "confidence": "medium",
+  "intake": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 1,
+    "read_only": true,
+    "decision_cutoff": "2026-12-28T10:05:00Z"
+  },
+  "upload26": {
+    "format": "json",
+    "records": 1,
+    "admitted": 1,
+    "status": "resolved",
+    "warnings": [],
+    "cutoff": "2026-12-28T10:05:00Z",
+    "component": "manifest-reader",
+    "sha256": "21dbe29eaaae265731a7f37bd9fa286771d29c4595e7f91cbf4780037ab0376f",
+    "read_only": true
+  },
+  "steps": [
+    {
+      "tool": "read_target_outcome",
+      "question": "Which outcome belongs to the alerted attempt?",
+      "records": [
+        "log-05"
+      ],
+      "result": "1 scoped outcome records returned.",
+      "pass_no": 1
+    },
+    {
+      "tool": "read_terminal_diagnostics",
+      "question": "Does the failed operation report a specific error or only a failed state?",
+      "records": [
+        "log-05"
+      ],
+      "result": "1 scoped diagnostic records returned.",
+      "pass_no": 2
+    },
+    {
+      "tool": "read_change_history",
+      "question": "Did a prior change affect the same operation?",
+      "records": [],
+      "result": "0 scoped change records returned.",
+      "pass_no": 2
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Identity, permissions or connectivity · manifest-reader",
+      "family": "access",
+      "component": "manifest-reader",
+      "status": "supported",
+      "reason": "The selected mechanism is supported by scoped evidence and cleared the decision margin.",
+      "refs": [
+        "X20-1"
+      ]
+    }
+  ],
+  "causal_chain": [
+    "log-05"
+  ],
+  "advisory": null,
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Permission denied",
+        "status": "supported",
+        "reason": "The initiating operation was denied access.",
+        "refs": [
+          "log-05"
+        ]
+      },
+      {
+        "title": "False alarm",
+        "status": "ruled_out",
+        "reason": "The target recorded a failed or blocked attempt.",
+        "refs": [
+          "log-05"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-28T10:01:00Z",
+        "title": "Operation failed",
+        "refs": [
+          "log-05"
+        ],
+        "detail": "read-manifest · FAILED · Permission denied while reading the inbound manifest object."
+      }
+    ]
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": true,
+    "missing": [
+      "A verified repair with its supporting evidence is required."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "62a1feca61eaed13996e3df28a6314f210faf64f331180df7195902663ffcc69"
+  },
+  "retrieved": [
+    {
+      "id": "log-05",
+      "source": "Object storage gRPC response",
+      "at": "2026-12-28T10:01:00Z",
+      "observed_at": "2026-12-28T10:01:05Z",
+      "component": "manifest-reader",
+      "kind": "failure",
+      "operation": "read-manifest",
+      "detail": "read-manifest · FAILED · Permission denied while reading the inbound manifest object."
+    }
+  ],
+  "missing": [
+    "Simulate denied and permitted requests or use a non-writing connectivity probe."
+  ],
+  "source_limits": {
+    "unclocked_records": 0
+  },
+  "monitor_signal": null,
+  "outcome_policy": {
+    "formal": true,
+    "policy": "native-outcome-2.4.2",
+    "verdict": "incident",
+    "scope_resolved": true,
+    "terminal_conflict": false,
+    "terminal_failure": true,
+    "terminal_success": false,
+    "business_breach": false,
+    "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 511,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": true,
+      "named": true,
+      "one_origin": true,
+      "cited_root": true,
+      "scope_bound": true
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": "h1",
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 1
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "causal_policy": {
+    "formal": true,
+    "policy": "observed-scoped-causal-receipts-2.4.7",
+    "admitted": [
+      "log-05"
+    ],
+    "cause_roles": [
+      "immediate_mechanism",
+      "reported_cause"
+    ],
+    "context_roles": [
+      "diagnostic_lead",
+      "symptom",
+      "hypothesis",
+      "mitigation",
+      "outcome"
+    ],
+    "proof_sha256": "ab6efa8f43f0ecde6d8ac764dd7eca516294801b83a595a92d92dce4f7f323a7"
+  },
+  "causal_evidence": [
+    {
+      "id": "log-05",
+      "binding": "failed_terminal",
+      "terminal_id": "log-05",
+      "recorded_at": "2026-12-28T10:01:00Z",
+      "observed_at": "2026-12-28T10:01:05Z",
+      "excerpt": "Permission denied while reading the inbound manifest object.",
+      "spans": [
+        {
+          "text": "Permission denied while reading the inbound manifest object.",
+          "role": "immediate_mechanism"
+        }
+      ]
+    }
+  ],
+  "approval_status": "pending_review",
+  "repair_comparison": null,
+  "local_evidence_view": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 3,
+    "elapsed_ms": 15428.224,
+    "main_calls": 4,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 1,
+    "observed_step_diagnostics": 0,
+    "input_records": 1,
+    "changes_applied": 0,
+    "workflow_ms": 15695
+  },
+  "review": {
+    "revision": "VYzvA6q1CYUFDknD",
+    "applied": false,
+    "decisions": []
+  }
+}

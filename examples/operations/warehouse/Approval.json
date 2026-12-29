@@ -1,0 +1,1041 @@
+{
+  "id": "raw-pipeline-permission",
+  "at": "2026-12-28T08:57:00Z",
+  "target": "eta-freshness-monitor",
+  "component": "dispatch-warehouse-load",
+  "family": "access",
+  "domain": "Identity, permissions or connectivity",
+  "summary": "Identity, permissions or connectivity · dispatch-warehouse-load",
+  "verdict": "incident",
+  "severity": "unknown",
+  "severity_reason": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured.",
+  "confidence": "medium",
+  "cause": "The initiating operation was denied access.",
+  "cause_status": "likely",
+  "dependency": {
+    "nodes": [
+      {
+        "id": "dispatch-planning-dashboard",
+        "role": "downstream"
+      },
+      {
+        "id": "dispatch-warehouse-load",
+        "role": "upstream"
+      },
+      {
+        "id": "eta-freshness-monitor",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "from": "dispatch-warehouse-load",
+        "to": "eta-freshness-monitor",
+        "role": "dependency",
+        "refs": [
+          "R003"
+        ]
+      },
+      {
+        "from": "eta-freshness-monitor",
+        "to": "dispatch-planning-dashboard",
+        "role": "potential",
+        "refs": [
+          "R003"
+        ]
+      }
+    ]
+  },
+  "chain": [
+    {
+      "text": "The initiating operation was denied access.",
+      "refs": [
+        "X20-1",
+        "X20-2",
+        "R001"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "eta-prior-policy",
+      "source": "Fixture approved IAM policy export",
+      "at": "2026-12-28T08:04:00Z",
+      "observed_at": "2026-12-28T08:04:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_prior_policy",
+      "operation": "write-eta-partition",
+      "detail": "The approved prior target-specific custom role contains one permission for parcel ETA publication."
+    },
+    {
+      "id": "eta-prior-success",
+      "source": "Fixture prior BigQuery successful execution receipt",
+      "at": "2026-12-28T08:09:00Z",
+      "observed_at": "2026-12-28T08:09:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_prior_success",
+      "operation": "write-eta-partition",
+      "detail": "The prior scoped write finished successfully for the same principal and target."
+    },
+    {
+      "id": "eta-policy-change",
+      "source": "Fixture infrastructure Git diff",
+      "at": "2026-12-28T08:16:00Z",
+      "observed_at": "2026-12-28T08:16:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_change",
+      "operation": "write-eta-partition",
+      "detail": "Revision f8c42e1 removed the dispatch-loader binding for parcel ETA updateData. · path infra/dispatch/eta_table_iam.tf · revision f8c42e1"
+    },
+    {
+      "id": "X20-1",
+      "at": "2026-12-28T08:42:00Z",
+      "source": "Initiating evidence",
+      "detail": "dispatch-warehouse-load · Fixture BigQuery Data Access Audit receipt · grpc_status 7 · The initiating operation was denied access."
+    },
+    {
+      "id": "eta-write-denied",
+      "source": "Fixture BigQuery Data Access Audit receipt",
+      "at": "2026-12-28T08:42:00Z",
+      "observed_at": "2026-12-28T08:42:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_denial",
+      "operation": "write-eta-partition",
+      "detail": "write-eta-partition · FAILED · permission bigquery.tables.updateData"
+    },
+    {
+      "id": "R004",
+      "source": "Execution record",
+      "detail": "eta-freshness-monitor · info · status BLOCKED · operation check-eta-freshness · operation id check-eta-freshness · attempt id eta-attempt-a · detail [Catalog cjckcbbmnlcpmcah] The monitored parcel ETA partition is stale after the scheduled warehouse write failed. · message The monitored parcel ETA partition is stale after the scheduled warehouse write failed.",
+      "at": "2026-12-28T08:56:00Z"
+    },
+    {
+      "id": "X20-2",
+      "at": "2026-12-28T08:56:00Z",
+      "source": "Path evidence",
+      "detail": "eta-freshness-monitor · Fixture freshness monitor · This operation was blocked by the preceding operation."
+    },
+    {
+      "id": "eta-sla-breach",
+      "source": "Fixture freshness monitor",
+      "at": "2026-12-28T08:56:00Z",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "component": "eta-freshness-monitor",
+      "kind": "failure",
+      "operation": "check-eta-freshness",
+      "detail": "check-eta-freshness · BLOCKED · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+    },
+    {
+      "id": "I11",
+      "source": "Declared impact and valid dependencies",
+      "at": "2026-12-28T08:57:00Z",
+      "detail": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured."
+    },
+    {
+      "id": "R001",
+      "source": "Observe",
+      "detail": "eta-freshness-monitor · External signal. Observed signal = None .",
+      "at": "2026-12-28T08:57:00Z"
+    },
+    {
+      "id": "R002",
+      "source": "Check dependency intervals",
+      "detail": "Snapshot at 2026-12-28T08:57:00Z. 0 inactive edges excluded.",
+      "at": "2026-12-28T08:57:00Z"
+    },
+    {
+      "id": "R003",
+      "source": "Lineage",
+      "detail": "dispatch-warehouse-load → eta-freshness-monitor | eta-freshness-monitor → dispatch-planning-dashboard",
+      "at": "2026-12-28T08:57:00Z"
+    }
+  ],
+  "triggers": [],
+  "warnings": [],
+  "trace": [
+    {
+      "action": "Observe target signal",
+      "reason": "Read the alert and its scoped terminal outcome.",
+      "refs": [
+        "X20-2"
+      ]
+    },
+    {
+      "action": "Bind initiating observation",
+      "reason": "The initiating operation was denied access.",
+      "refs": [
+        "X20-1",
+        "X20-2"
+      ]
+    },
+    {
+      "action": "Stop for human review",
+      "reason": "The investigation has no permission to execute changes.",
+      "refs": [
+        "X20-1",
+        "X20-2",
+        "R001"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Identity, permissions or connectivity · dispatch-warehouse-load",
+      "family": "access",
+      "component": "dispatch-warehouse-load",
+      "status": "supported",
+      "reason": "The selected mechanism is supported by scoped evidence and cleared the decision margin.",
+      "refs": [
+        "X20-1",
+        "X20-2"
+      ]
+    }
+  ],
+  "citations": [
+    "X20-1",
+    "X20-2",
+    "R001"
+  ],
+  "impact_refs": [
+    "X20-2"
+  ],
+  "clear_refs": [],
+  "witness_refs": [
+    "X20-1"
+  ],
+  "conflict": false,
+  "missing": [],
+  "approval": {
+    "status": "pending_review",
+    "executable": false,
+    "applied": false,
+    "choices": [
+      "Approve",
+      "Reject",
+      "Request more investigation"
+    ],
+    "proposal": "Review the cited initiating operation and verify a successful replay.",
+    "risks": [
+      "A guessed remediation may hide the initiating fault."
+    ],
+    "validation": [
+      "Compare a successful attempt under the same workflow or data contract."
+    ],
+    "rollback": [
+      "Preserve the original source records and deployment."
+    ],
+    "impact": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured. Check dispatch-planning-dashboard.",
+    "change": null
+  },
+  "group": "raw-pipeline-permission",
+  "recovery": {
+    "status": "unobserved",
+    "active": [],
+    "unresolved": [],
+    "matches": [],
+    "comparisons": 0,
+    "formal": true,
+    "lean_version": "4.37.1"
+  },
+  "monitor": null,
+  "usage": {
+    "model": "Dory 2.0 4B",
+    "tokens": 484,
+    "external_services": [],
+    "tool_calls": 4,
+    "elapsed_ms": 9946.354,
+    "main_calls": 3,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 469,
+    "completion_tokens": 15,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 2,
+    "observed_step_diagnostics": 0,
+    "input_records": 5,
+    "changes_applied": 0,
+    "model_status": "measured",
+    "model_source": "ai-laboratories/Dory2.0-4B-GGUF",
+    "model_revision": "9986f32e06d8a681d2ae16dd700e5a9b1ed42bf7",
+    "model_sha256": "33983d7eaee7fb9617af05f98b6cad81e636153d6cb4bd12c90c115f014ddd99",
+    "runtime_revision": "c7a2009584dce855eb7dece379010e89f1ceb521",
+    "gpu_layers": 0,
+    "loops": 2,
+    "model_http_calls": 2,
+    "token_count_requests": 1,
+    "inference_calls": 1,
+    "unknown_usage_calls": 0,
+    "known_prompt_tokens": 469,
+    "known_completion_tokens": 15,
+    "threads": 2,
+    "server_sha256": "d0a3a2821988dcd83f4fb94bf5464ddafc6b3f7a88d1dc285435bc10c12d590d",
+    "server_provenance": "operator_supplied_cpu_build",
+    "context_tokens": 1536,
+    "workflow_ms": 96424
+  },
+  "gate": {
+    "formal": true,
+    "lean_version": "4.37.1",
+    "review_only": true,
+    "inputs": {
+      "linked": true,
+      "consistent": true,
+      "incident": true,
+      "clear": false,
+      "attributed": true,
+      "witnessed": true,
+      "strong": false,
+      "review": true
+    }
+  },
+  "rounds": 1,
+  "version": "2.4.7",
+  "signal": {
+    "mode": "supplied signal",
+    "leads": []
+  },
+  "planner": [],
+  "contributors": [],
+  "alerts": [
+    "raw-pipeline-permission"
+  ],
+  "related": [],
+  "impact": {
+    "summary": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured.",
+    "affected_count": null,
+    "downstream": [
+      "dispatch-planning-dashboard"
+    ],
+    "sla_status": "unknown",
+    "deadline_minutes": null,
+    "delay_minutes": null,
+    "priority": "unknown"
+  },
+  "safety": [
+    "Read-only investigation",
+    "History cannot confirm a cause",
+    "Review only. No execution endpoint."
+  ],
+  "preview_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "inputs": {
+      "shown": false,
+      "grounded": false,
+      "confirmed": false,
+      "unique": true,
+      "complete": false,
+      "read_only": true
+    }
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 511,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": true,
+      "named": true,
+      "one_origin": true,
+      "cited_root": true,
+      "scope_bound": true
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": "h1",
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 1
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": true,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "withdrawals": [],
+  "release": "2.4.7",
+  "diagnosis_profile": "read-only-investigation",
+  "retrieval19": {
+    "enabled": true,
+    "source_receipt": {
+      "requested": [
+        "failure",
+        "trace",
+        "change",
+        "control",
+        "ci_log"
+      ],
+      "queries": [
+        {
+          "purpose": "failure",
+          "matched": 1,
+          "retrieved": 1
+        },
+        {
+          "purpose": "trace",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "change",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "control",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "ci_log",
+          "matched": 0,
+          "retrieved": 0
+        }
+      ],
+      "records": [
+        {
+          "id": "eta-sla-breach",
+          "source": "Fixture freshness monitor",
+          "component": "eta-freshness-monitor",
+          "run_id": "dispatch-warehouse-refresh",
+          "line": null,
+          "at": "2026-12-28T08:56:00Z",
+          "observed_at": "2026-12-28T08:56:00Z",
+          "purpose": "failure",
+          "channel": "events",
+          "onset_at": null,
+          "citation": "[Catalog cjckcbbmnlcpmcah]",
+          "report_refs": [
+            "R004"
+          ],
+          "cited_in_diagnosis": false
+        }
+      ],
+      "next_query": "trace"
+    },
+    "next_read": null
+  },
+  "run_id": "dispatch-warehouse-refresh",
+  "causal20": {
+    "mechanism": "permission_denied",
+    "mode": "pipeline_blocking_path",
+    "boundary": null,
+    "scope": {
+      "attempt_id": "eta-attempt-a",
+      "operation_id": "check-eta-freshness",
+      "run_id": "dispatch-warehouse-refresh",
+      "started_at": "2026-12-28T08:00:00Z",
+      "cutoff": "2026-12-28T08:57:00Z"
+    },
+    "witnesses": [
+      {
+        "component": "dispatch-warehouse-load",
+        "at": "2026-12-28T08:42:00Z",
+        "source": "Fixture BigQuery Data Access Audit receipt",
+        "detail": "grpc_status 7 · The initiating operation was denied access.",
+        "record_id": "eta-write-denied",
+        "line": null,
+        "onset_at": null,
+        "role": "initiating",
+        "ref": "X20-1"
+      },
+      {
+        "component": "eta-freshness-monitor",
+        "at": "2026-12-28T08:56:00Z",
+        "source": "Fixture freshness monitor",
+        "detail": "This operation was blocked by the preceding operation.",
+        "record_id": "eta-sla-breach",
+        "line": null,
+        "onset_at": null,
+        "role": "blocked",
+        "ref": "X20-2"
+      }
+    ],
+    "observations": [],
+    "reasons": [],
+    "paths_found": 1,
+    "coverage": "operator-selected captures"
+  },
+  "semantic22": {
+    "selected": "h1",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "mechanism": "permission_denied",
+        "family": "access",
+        "score": 7,
+        "admissible": true,
+        "refs": [
+          "X20-1"
+        ],
+        "native": true,
+        "model_votes": 0
+      }
+    ]
+  },
+  "investigation23_scope": {
+    "attempt_id": "eta-attempt-a",
+    "operation_id": "check-eta-freshness"
+  },
+  "sources23": [
+    {
+      "id": "eta-sla-breach",
+      "source": "Fixture freshness monitor",
+      "at": "2026-12-28T08:56:00Z",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "component": "eta-freshness-monitor",
+      "kind": "failure",
+      "operation": "check-eta-freshness",
+      "detail": "check-eta-freshness · BLOCKED · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+    },
+    {
+      "id": "eta-write-denied",
+      "source": "Fixture BigQuery Data Access Audit receipt",
+      "at": "2026-12-28T08:42:00Z",
+      "observed_at": "2026-12-28T08:42:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_denial",
+      "operation": "write-eta-partition",
+      "detail": "write-eta-partition · FAILED · permission bigquery.tables.updateData"
+    },
+    {
+      "id": "eta-policy-change",
+      "source": "Fixture infrastructure Git diff",
+      "at": "2026-12-28T08:16:00Z",
+      "observed_at": "2026-12-28T08:16:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_change",
+      "operation": "write-eta-partition",
+      "detail": "Revision f8c42e1 removed the dispatch-loader binding for parcel ETA updateData. · path infra/dispatch/eta_table_iam.tf · revision f8c42e1"
+    },
+    {
+      "id": "eta-prior-policy",
+      "source": "Fixture approved IAM policy export",
+      "at": "2026-12-28T08:04:00Z",
+      "observed_at": "2026-12-28T08:04:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_prior_policy",
+      "operation": "write-eta-partition",
+      "detail": "The approved prior target-specific custom role contains one permission for parcel ETA publication."
+    },
+    {
+      "id": "eta-prior-success",
+      "source": "Fixture prior BigQuery successful execution receipt",
+      "at": "2026-12-28T08:09:00Z",
+      "observed_at": "2026-12-28T08:09:00Z",
+      "component": "dispatch-warehouse-load",
+      "kind": "iam_prior_success",
+      "operation": "write-eta-partition",
+      "detail": "The prior scoped write finished successfully for the same principal and target."
+    }
+  ],
+  "workflow23": {
+    "steps": [
+      {
+        "tool": "read_target_outcome",
+        "question": "Which outcome belongs to the alerted attempt?",
+        "records": [
+          "eta-sla-breach"
+        ],
+        "result": "1 scoped outcome records returned.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_blocking_operation",
+        "question": "Which upstream operation blocked the current failure?",
+        "records": [
+          "eta-write-denied"
+        ],
+        "result": "Resolved a native pointer.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_terminal_diagnostics",
+        "question": "Does the failed operation report a specific error or only a failed state?",
+        "records": [
+          "eta-write-denied"
+        ],
+        "result": "1 scoped diagnostic records returned.",
+        "pass_no": 2
+      },
+      {
+        "tool": "read_change_history",
+        "question": "Did a prior change affect the same operation?",
+        "records": [
+          "eta-policy-change",
+          "eta-prior-policy",
+          "eta-prior-success"
+        ],
+        "result": "3 scoped change records returned.",
+        "pass_no": 2
+      }
+    ],
+    "passes": 2,
+    "cutoff": "2026-12-28T08:57:00Z",
+    "scope": {
+      "attempt_id": "eta-attempt-a",
+      "operation_id": "check-eta-freshness"
+    },
+    "target": "eta-freshness-monitor",
+    "first_failure": "dispatch-warehouse-load",
+    "chain": [
+      "eta-write-denied",
+      "eta-sla-breach"
+    ],
+    "impact": {
+      "severity": "medium",
+      "first_affected": "eta-freshness-monitor",
+      "resource": "",
+      "lag_minutes": 57,
+      "sla_minutes": 30,
+      "breach": true,
+      "downstream": [
+        "dispatch-planning-dashboard"
+      ],
+      "reason": "The alert reports 57 minutes of freshness lag against a 30-minute SLA.",
+      "source": "Supplied freshness alert"
+    },
+    "monitor_signal": {
+      "name": "Parcel ETA freshness lag",
+      "unit": "minutes",
+      "value": 57,
+      "minimum": null,
+      "maximum": 30,
+      "breach": true
+    },
+    "diagnosis": "permission_denied",
+    "initial_assessment": "incident",
+    "outcome_policy": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": true,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    },
+    "source_kind": "native-alert-intake",
+    "causal_policy": {
+      "formal": true,
+      "policy": "observed-scoped-causal-receipts-2.4.7",
+      "admitted": [
+        "eta-write-denied"
+      ],
+      "cause_roles": [
+        "immediate_mechanism",
+        "reported_cause"
+      ],
+      "context_roles": [
+        "diagnostic_lead",
+        "symptom",
+        "hypothesis",
+        "mitigation",
+        "outcome"
+      ],
+      "proof_sha256": "ab6efa8f43f0ecde6d8ac764dd7eca516294801b83a595a92d92dce4f7f323a7"
+    },
+    "causal_evidence": [],
+    "source_limits": {
+      "unclocked_records": 0
+    },
+    "missing": [
+      "Recheck the cited operation and the change history before review."
+    ],
+    "corroboration": {
+      "statement": "The preceding change removed the recorded binding for the same principal, permission and resource.",
+      "revision": "f8c42e1",
+      "refs": [
+        "eta-write-denied",
+        "eta-policy-change",
+        "eta-prior-policy",
+        "eta-prior-success"
+      ]
+    },
+    "scope_fingerprint": "196e3b1c3cfb3a86d428472af938268050e72f57750eb5b82056f9700e38a7d0"
+  },
+  "remediation": {
+    "kind": "iam_restore_prior_binding",
+    "status": "proposed",
+    "applied": false,
+    "executable": false,
+    "scope": {
+      "run_id": "dispatch-warehouse-refresh",
+      "attempt_id": "eta-attempt-a",
+      "operation_id": "write-eta-partition",
+      "component": "dispatch-warehouse-load"
+    },
+    "target": {
+      "principal": "service-account-3cdcb20b0311",
+      "permission": "bigquery.tables.updateData",
+      "resource": "projects/dispatch-demo/datasets/ops/tables/parcel_eta",
+      "repository": "dispatch-team/dispatch-data-platform",
+      "path": "infra/dispatch/eta_table_iam.tf",
+      "revision": "f8c42e1",
+      "recorded_role": "projects/dispatch-demo/roles/parcelEtaWriter"
+    },
+    "proposal": "Review restoration of the recorded resource-scoped binding for service-account-3cdcb20b0311 on projects/dispatch-demo/datasets/ops/tables/parcel_eta. The denied check names bigquery.tables.updateData. The recorded role is projects/dispatch-demo/roles/parcelEtaWriter. Use the binding in dispatch-team/dispatch-data-platform/infra/dispatch/eta_table_iam.tf at f8c42e1.",
+    "risks": [
+      "The binding can include more than the denied permission. Verify its full scope and confirm that the recorded access remains approved."
+    ],
+    "impact": [
+      "The failed operation regains the recorded permission on projects/dispatch-demo/datasets/ops/tables/parcel_eta. The downstream refresh can be validated separately."
+    ],
+    "validation": [
+      "Verify the existing binding and its change history in the cited config.",
+      "Confirm that the same service account can perform bigquery.tables.updateData on the same resource.",
+      "Have the operator replay the affected run and verify fresh output and downstream checks."
+    ],
+    "rollback": [
+      "Revert the reviewed binding diff if the replay fails or scope expands. Preserve the incident evidence."
+    ],
+    "refs": [
+      "eta-write-denied",
+      "eta-policy-change",
+      "eta-prior-policy",
+      "eta-prior-success"
+    ],
+    "verification": {
+      "formal": true,
+      "policy": "tracewise-remediation-2.3",
+      "version": "4.37.1",
+      "proof_sha256": "28baee0acc802980c17382e88ad5c4fceb1dee2dd09df0171ffea5ee775cc6e8"
+    },
+    "comparison": {
+      "policy": "tracewise-iam-repair-comparison-2.4",
+      "selected": "restore_exact",
+      "target": "projects/dispatch-demo/datasets/ops/tables/parcel_eta",
+      "inputs": {
+        "scope_matched": true,
+        "prior_policy": true,
+        "prior_success": true,
+        "audit_removal": true,
+        "current_denied": true,
+        "least_privilege": true,
+        "read_only": true,
+        "unapplied": true
+      },
+      "verification": {
+        "formal": true,
+        "version": "4.37.1",
+        "proof_sha256": "9b14fd2997f316b7b8d71668a40d35c0bbd97d9c30edb63e418388f6e4125936",
+        "results": {
+          "hold": [
+            false,
+            false
+          ],
+          "restore_exact": [
+            true,
+            false
+          ],
+          "broaden": [
+            false,
+            false
+          ]
+        }
+      },
+      "missing": [],
+      "withdrawable_ref": "eta-prior-policy",
+      "refs": [
+        "eta-write-denied",
+        "eta-policy-change",
+        "eta-prior-policy",
+        "eta-prior-success"
+      ],
+      "candidates": [
+        {
+          "id": "hold",
+          "label": "Hold the change",
+          "status": "available",
+          "eligible": false,
+          "expected": "The current denial continues unless the policy changes separately.",
+          "access_delta": "No permission changes.",
+          "risk": "The affected output can remain stale.",
+          "validation": "Collect the missing receipts or have the owner confirm current policy.",
+          "rollback": "None required. The current policy remains in place."
+        },
+        {
+          "id": "restore_exact",
+          "label": "Restore the recorded binding",
+          "status": "eligible",
+          "eligible": true,
+          "expected": "The specific permission check is expected to pass. Job completion and downstream recovery require validation.",
+          "access_delta": "Adds bigquery.tables.updateData at projects/dispatch-demo/datasets/ops/tables/parcel_eta.",
+          "risk": "The owner must confirm the authorization is still in force for this identity and resource.",
+          "validation": "Verify the permission for the same principal, then check the affected run, fresh output and downstream SLA.",
+          "rollback": "Have the owner revert the exact binding diff, then check that the prior policy is restored."
+        },
+        {
+          "id": "broaden",
+          "label": "Grant a project-wide role",
+          "status": "rejected",
+          "eligible": false,
+          "expected": "May remove the denial. Job recovery is unverified.",
+          "access_delta": "Would reach resources outside the affected target.",
+          "risk": "Expands privilege beyond the evidence-backed change.",
+          "validation": "No validation can justify this wider scope from the supplied receipts.",
+          "rollback": "Keep the project policy unchanged."
+        }
+      ],
+      "recovery_basis": "counterfactual_permission_check"
+    }
+  },
+  "dory_advisory": {
+    "status": "not_needed",
+    "model": "Dory 2.0 4B",
+    "reason": "The investigation already has a resolved outcome or diagnosis."
+  },
+  "intake24": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 5,
+    "read_only": true,
+    "decision_cutoff": "2026-12-28T08:57:00Z"
+  },
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Access denied after a binding change",
+        "status": "supported",
+        "reason": "The binding was removed before the same identity was denied access to this resource.",
+        "refs": [
+          "eta-write-denied",
+          "eta-sla-breach",
+          "eta-policy-change"
+        ]
+      },
+      {
+        "title": "Access was never granted",
+        "status": "ruled_out",
+        "reason": "An earlier operation succeeded with this identity and permission on the same resource.",
+        "refs": [
+          "eta-prior-success"
+        ]
+      },
+      {
+        "title": "Failure confined to the target",
+        "status": "ruled_out",
+        "reason": "The target points to a failed upstream operation in the same attempt.",
+        "refs": [
+          "eta-write-denied",
+          "eta-sla-breach"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-28T08:04:00Z",
+        "title": "Earlier policy recorded",
+        "refs": [
+          "eta-prior-policy"
+        ],
+        "detail": "The approved prior target-specific custom role contains one permission for parcel ETA publication."
+      },
+      {
+        "at": "2026-12-28T08:09:00Z",
+        "title": "Earlier operation succeeded",
+        "refs": [
+          "eta-prior-success"
+        ],
+        "detail": "The prior scoped write finished successfully for the same principal and target."
+      },
+      {
+        "at": "2026-12-28T08:16:00Z",
+        "title": "Access binding removed",
+        "refs": [
+          "eta-policy-change"
+        ],
+        "detail": "Revision f8c42e1 removed the dispatch-loader binding for parcel ETA updateData. · path infra/dispatch/eta_table_iam.tf · revision f8c42e1"
+      },
+      {
+        "at": "2026-12-28T08:42:00Z",
+        "title": "Access denied",
+        "refs": [
+          "eta-write-denied"
+        ],
+        "detail": "write-eta-partition · FAILED · permission bigquery.tables.updateData"
+      },
+      {
+        "at": "2026-12-28T08:56:00Z",
+        "title": "Dependent operation blocked",
+        "refs": [
+          "eta-sla-breach"
+        ],
+        "detail": "check-eta-freshness · BLOCKED · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+      }
+    ]
+  },
+  "dory_review": {
+    "seed": 7,
+    "temperature": 0,
+    "prompt_revision": "studio-review-1",
+    "prompt_sha256": "e35ee7b2806cba8264ea7060d128565c09793318d3976574b49403d6dc5058c6",
+    "candidates": {
+      "H1": 0,
+      "H2": 1,
+      "H3": 2
+    },
+    "records": {
+      "R1": "eta-prior-policy",
+      "R2": "eta-prior-success",
+      "R3": "eta-policy-change",
+      "R4": "eta-write-denied",
+      "R5": "eta-sla-breach"
+    },
+    "status": "selected",
+    "index": 0,
+    "record_id": "eta-policy-change",
+    "selection": {
+      "choice": "H1",
+      "receipt": "R3"
+    },
+    "elapsed_ms": 86441
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": true,
+    "authorized": false,
+    "has_claim": true,
+    "advice_supported": true,
+    "citations_bound": true,
+    "missing": [],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "e5fbc8c61fdcae1ddb7f18c1c375de2753dc334ab3c98cfb78ee515d0ae940a1"
+  },
+  "review": {
+    "revision": "EdoEcQpwsMynwCgZ",
+    "applied": false,
+    "decisions": [
+      {
+        "decision": "approve",
+        "at": "2026-12-29T17:30:15+00:00",
+        "revision": "EdoEcQpwsMynwCgZ",
+        "note": "Scripted rehearsal. Restore only the previous table binding in staging.",
+        "applied": false,
+        "studio_authorization": {
+          "formal": true,
+          "version": "4.37.1",
+          "eligible": true,
+          "authorized": true,
+          "has_claim": true,
+          "advice_supported": true,
+          "citations_bound": true,
+          "missing": [],
+          "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+          "package_sha256": "e5fbc8c61fdcae1ddb7f18c1c375de2753dc334ab3c98cfb78ee515d0ae940a1"
+        },
+        "repair_authorization": {
+          "formal": true,
+          "version": "4.37.1",
+          "proof_sha256": "9b14fd2997f316b7b8d71668a40d35c0bbd97d9c30edb63e418388f6e4125936",
+          "results": {
+            "restore_exact": [
+              true,
+              true
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "studio_receipt": {
+    "engine": "BigQuery IAM replay",
+    "synthetic": true,
+    "source_reads": [],
+    "signal": {
+      "id": "raw-pipeline-permission",
+      "component": "eta-freshness-monitor",
+      "at": "2026-12-28T08:57:00Z",
+      "lineage": [
+        {
+          "from": "dispatch-warehouse-load",
+          "to": "eta-freshness-monitor"
+        },
+        {
+          "from": "eta-freshness-monitor",
+          "to": "dispatch-planning-dashboard"
+        }
+      ],
+      "title": "Parcel ETA table missed its freshness target",
+      "metric": {
+        "name": "Parcel ETA freshness lag",
+        "unit": "minutes",
+        "baseline": 8,
+        "max": 30,
+        "value": 57
+      },
+      "freshness": {
+        "sla_minutes": 30,
+        "lag_minutes": 57,
+        "downstream": [
+          "dispatch-planning-dashboard"
+        ],
+        "table": "projects/dispatch-demo/datasets/ops/tables/parcel_eta"
+      },
+      "run_id": "dispatch-warehouse-refresh",
+      "pipeline_scope": {
+        "attempt_id": "eta-attempt-a",
+        "operation_id": "check-eta-freshness",
+        "started_at": "2026-12-28T08:00:00Z"
+      }
+    },
+    "version": "2.6.0",
+    "case_id": "raw-pipeline-permission",
+    "source_unchanged": true,
+    "source_sha256": "d466da7fa12fb3bd39927e4a8d34f789b84f381006730bfc7c65a6c49919f3cd",
+    "verdict": "incident",
+    "cause": "permission_denied",
+    "lean": true,
+    "typed_plan": "iam_restore_prior_binding",
+    "plan_state": "proposed",
+    "changes_applied": 0,
+    "model_calls": 1,
+    "cloud_calls": 0,
+    "model_status": "measured",
+    "lean_version": "4.37.1",
+    "gate": {
+      "formal": true,
+      "version": "4.37.1",
+      "eligible": true,
+      "authorized": false,
+      "has_claim": true,
+      "advice_supported": true,
+      "citations_bound": true,
+      "missing": [],
+      "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+      "package_sha256": "e5fbc8c61fdcae1ddb7f18c1c375de2753dc334ab3c98cfb78ee515d0ae940a1"
+    },
+    "cpu_only": true
+  }
+}

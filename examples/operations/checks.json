@@ -1,0 +1,37 @@
+{
+  "withdrawn": {
+    "status": 409,
+    "message": "Approval is blocked. A verified proposal and its supporting evidence are required.",
+    "revision": "SYZIiRFTwXKADBY1"
+  },
+  "stale": {
+    "status": 409,
+    "message": "That revision has expired. Refresh the desk to see the latest investigation.",
+    "revision": "EdoEcQpwsMynwCgZ"
+  },
+  "healthy": {
+    "status": 409,
+    "message": "Approval is blocked. A verified proposal and its supporting evidence are required.",
+    "revision": "Hfu3GqGpWI34a5Kb"
+  },
+  "missing": {
+    "status": 409,
+    "message": "Approval is blocked. A verified proposal and its supporting evidence are required.",
+    "revision": "Pt8-QKoc_Z15M9hM"
+  },
+  "metric": {
+    "status": 409,
+    "message": "Approval is blocked. A verified proposal and its supporting evidence are required.",
+    "revision": "wQYOYibMGDm9dOKj"
+  },
+  "rate-limit": {
+    "status": 409,
+    "message": "Approval is blocked. A verified proposal and its supporting evidence are required.",
+    "revision": "G483IvU6-6faibr2"
+  },
+  "foreign-key": {
+    "status": 409,
+    "message": "Approval is blocked. A verified proposal and its supporting evidence are required.",
+    "revision": "-apRjemts_UNxLYe"
+  }
+}

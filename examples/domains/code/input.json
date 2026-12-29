@@ -1,0 +1,43 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Label archive export failed"
+  },
+  "alert": {
+    "id": "hub-alert-09",
+    "component": "archive-writer",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Label archive export failed",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-09",
+      "attempt_id": "attempt-b",
+      "operation_id": "store-package"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-09",
+          "component": "archive-writer",
+          "run_id": "wave-09",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "Python worker exception",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "store-package",
+            "operation": "store-package",
+            "status": "FAILED",
+            "exception_type": "TypeError",
+            "detail": "TypeError: archive.open() got an unexpected keyword argument 'encoding'."
+          }
+        }
+      ]
+    }
+  ]
+}

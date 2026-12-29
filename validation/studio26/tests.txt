@@ -55,6 +55,8 @@ test_live_path_validates_targets_before_making_provider_read (test_intake24.BigQ
 test_live_read_is_explicitly_injected_and_uses_a_new_observation_epoch (test_intake24.BigQueryIntakeTest.test_live_read_is_explicitly_injected_and_uses_a_new_observation_epoch) ... ok
 test_live_transport_cannot_be_triggered_by_offline_envelope (test_intake24.BigQueryIntakeTest.test_live_transport_cannot_be_triggered_by_offline_envelope) ... ok
 test_native_bigquery_pseudonym_is_stable_without_creation_time (test_intake24.BigQueryIntakeTest.test_native_bigquery_pseudonym_is_stable_without_creation_time) ... ok
+test_quota_in_nonfatal_warnings_does_not_create_an_incident (test_intake24.BigQueryIntakeTest.test_quota_in_nonfatal_warnings_does_not_create_an_incident) ... ok
+test_terminal_quota_is_distinct_from_throttling_and_unknown_failure (test_intake24.BigQueryIntakeTest.test_terminal_quota_is_distinct_from_throttling_and_unknown_failure) ... ok
 test_duplicate_record_is_idempotent_but_conflicting_alias_refused (test_intake24.ExportIntakeTest.test_duplicate_record_is_idempotent_but_conflicting_alias_refused) ... ok
 test_freshness_breach_with_successful_operation_does_not_clear_signal (test_intake24.ExportIntakeTest.test_freshness_breach_with_successful_operation_does_not_clear_signal) ... ok
 test_generated_alias_namespace_cannot_be_used_as_an_input_collision (test_intake24.ExportIntakeTest.test_generated_alias_namespace_cannot_be_used_as_an_input_collision) ... ok
@@ -83,6 +85,8 @@ test_rank_by_support_with_exact_budget (test_leads24.ReviewLeadTest.test_rank_by
 test_rejects_invalid_caps_cadences_lengths_and_nonfinite_values (test_leads24.ReviewLeadTest.test_rejects_invalid_caps_cadences_lengths_and_nonfinite_values) ... ok
 test_scores_preserve_shipped_two_of_three_persistence (test_leads24.ReviewLeadTest.test_scores_preserve_shipped_two_of_three_persistence) ... ok
 test_zero_budget_still_records_omitted_groups (test_leads24.ReviewLeadTest.test_zero_budget_still_records_omitted_groups) ... ok
+test_extended_codes_from_sqlite_match_existing_failure_classes (test_native_constraints.ConstraintTests.test_extended_codes_from_sqlite_match_existing_failure_classes) ... ok
+test_unspecified_or_conflicting_constraints_leave_the_mechanism_open (test_native_constraints.ConstraintTests.test_unspecified_or_conflicting_constraints_leave_the_mechanism_open) ... ok
 test_binding_change_after_denial_requires_current_state_review (test_remediation23.Remediation23Tests.test_binding_change_after_denial_requires_current_state_review) ... ok
 test_broad_project_role_requires_iam_review (test_remediation23.Remediation23Tests.test_broad_project_role_requires_iam_review) ... ok
 test_contradictory_config_should_prevent_restoration_proposal (test_remediation23.Remediation23Tests.test_contradictory_config_should_prevent_restoration_proposal) ... ok
@@ -137,6 +141,6 @@ test_successful_target_clears_signal (test_workflow23.Workflow23Tests.test_succe
 test_workflow_followup_metadata_does_not_erase_typed_diagnostic (test_workflow23.Workflow23Tests.test_workflow_followup_metadata_does_not_erase_typed_diagnostic) ... ok
 
 ----------------------------------------------------------------------
-Ran 137 tests in 117.923s
+Ran 141 tests in 79.784s
 
 OK

@@ -1,0 +1,43 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Manifest import failed"
+  },
+  "alert": {
+    "id": "hub-alert-05",
+    "component": "manifest-reader",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Manifest import failed",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-05",
+      "attempt_id": "attempt-b",
+      "operation_id": "read-manifest"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-05",
+          "component": "manifest-reader",
+          "run_id": "wave-05",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "Object storage gRPC response",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "read-manifest",
+            "operation": "read-manifest",
+            "status": "FAILED",
+            "grpc_status": 7,
+            "detail": "Permission denied while reading the inbound manifest object."
+          }
+        }
+      ]
+    }
+  ]
+}

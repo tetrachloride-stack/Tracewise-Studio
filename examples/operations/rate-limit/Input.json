@@ -1,0 +1,12 @@
+{
+  "id": "fetch-tracking-response",
+  "timestamp": "2026-12-29T17:31:47.131+00:00",
+  "observed_at": "2026-12-29T17:31:47.131+00:00",
+  "component": "parcel-scan-refresh",
+  "run_id": "sort-refresh",
+  "attempt_id": "first",
+  "operation_id": "fetch-tracking",
+  "status": "FAILED",
+  "message": "GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60.",
+  "http_status": 429
+}

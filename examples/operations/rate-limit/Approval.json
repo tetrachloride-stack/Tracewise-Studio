@@ -1,0 +1,672 @@
+{
+  "id": "upload-clilfdkcapplnd",
+  "at": "2026-12-29T17:31:47.131000Z",
+  "target": "parcel-scan-refresh",
+  "component": "parcel-scan-refresh",
+  "family": "api",
+  "domain": "API or upstream dependency",
+  "summary": "API or upstream dependency · parcel-scan-refresh",
+  "verdict": "incident",
+  "severity": "high",
+  "severity_reason": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+  "confidence": "medium",
+  "cause": "The endpoint refused the operation under a request rate limit.",
+  "cause_status": "likely",
+  "dependency": {
+    "nodes": [
+      {
+        "id": "parcel-scan-refresh",
+        "role": "root"
+      }
+    ],
+    "edges": []
+  },
+  "chain": [
+    {
+      "text": "The endpoint refused the operation under a request rate limit.",
+      "refs": [
+        "X20-1",
+        "R003"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "I11",
+      "source": "Declared impact and valid dependencies",
+      "at": "2026-12-29T17:31:47.131000Z",
+      "detail": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured."
+    },
+    {
+      "id": "R001",
+      "source": "Observe",
+      "detail": "parcel-scan-refresh · External signal. Observed signal = None .",
+      "at": "2026-12-29T17:31:47.131000Z"
+    },
+    {
+      "id": "R002",
+      "source": "Lineage",
+      "detail": "No dependencies declared.",
+      "at": "2026-12-29T17:31:47.131000Z"
+    },
+    {
+      "id": "R003",
+      "source": "Execution record",
+      "detail": "parcel-scan-refresh · failed · status FAILED · operation id fetch-tracking · attempt id first · detail [Catalog hnngkbnkmcgfeghn] GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60. · message GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60.",
+      "at": "2026-12-29T17:31:47.131000Z"
+    },
+    {
+      "id": "X20-1",
+      "at": "2026-12-29T17:31:47.131000Z",
+      "source": "Initiating evidence",
+      "detail": "parcel-scan-refresh · Uploaded JSON record 1 · http_status 429 · GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60. · The endpoint refused the operation under a request rate limit."
+    },
+    {
+      "id": "fetch-tracking-response",
+      "source": "Uploaded JSON record 1",
+      "at": "2026-12-29T17:31:47.131000Z",
+      "observed_at": "2026-12-29T17:31:47.131000Z",
+      "component": "parcel-scan-refresh",
+      "kind": "failure",
+      "operation": "fetch-tracking",
+      "detail": "FAILED · 429 · GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60."
+    }
+  ],
+  "triggers": [],
+  "warnings": [],
+  "trace": [
+    {
+      "action": "Observe target signal",
+      "reason": "Read the alert and its scoped terminal outcome.",
+      "refs": [
+        "R003"
+      ]
+    },
+    {
+      "action": "Bind initiating observation",
+      "reason": "The endpoint refused the operation under a request rate limit.",
+      "refs": [
+        "X20-1"
+      ]
+    },
+    {
+      "action": "Stop for human review",
+      "reason": "The investigation has no permission to execute changes.",
+      "refs": [
+        "X20-1",
+        "R003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "API or upstream dependency · parcel-scan-refresh",
+      "family": "api",
+      "component": "parcel-scan-refresh",
+      "status": "supported",
+      "reason": "The selected mechanism is supported by scoped evidence and cleared the decision margin.",
+      "refs": [
+        "X20-1"
+      ]
+    }
+  ],
+  "citations": [
+    "X20-1",
+    "R003"
+  ],
+  "impact_refs": [
+    "R003"
+  ],
+  "clear_refs": [],
+  "witness_refs": [
+    "X20-1"
+  ],
+  "conflict": false,
+  "missing": [
+    "Validate a read-only probe and compare error rates, queue age and duplicate counts."
+  ],
+  "approval": {
+    "status": "pending_review",
+    "executable": false,
+    "applied": false,
+    "choices": [
+      "Approve",
+      "Reject",
+      "Request more investigation"
+    ],
+    "proposal": "Review the cited initiating operation and verify a successful replay.",
+    "risks": [
+      "A guessed remediation may hide the initiating fault."
+    ],
+    "validation": [
+      "Compare a successful attempt under the same workflow or data contract."
+    ],
+    "rollback": [
+      "Preserve the original source records and deployment."
+    ],
+    "impact": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "change": null
+  },
+  "group": "upload-clilfdkcapplnd",
+  "recovery": {
+    "status": "failed",
+    "active": [
+      "R003"
+    ],
+    "unresolved": [],
+    "matches": [],
+    "comparisons": 0,
+    "formal": true,
+    "lean_version": "4.37.1"
+  },
+  "monitor": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 3,
+    "elapsed_ms": 11437.904,
+    "main_calls": 4,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 1,
+    "observed_step_diagnostics": 0,
+    "input_records": 1,
+    "changes_applied": 0,
+    "workflow_ms": 11547
+  },
+  "gate": {
+    "formal": true,
+    "lean_version": "4.37.1",
+    "review_only": true,
+    "inputs": {
+      "linked": true,
+      "consistent": true,
+      "incident": true,
+      "clear": false,
+      "attributed": true,
+      "witnessed": true,
+      "strong": false,
+      "review": true
+    }
+  },
+  "rounds": 1,
+  "version": "2.4.7",
+  "signal": {
+    "mode": "supplied signal",
+    "leads": []
+  },
+  "planner": [],
+  "contributors": [],
+  "alerts": [
+    "upload-clilfdkcapplnd"
+  ],
+  "related": [],
+  "impact": {
+    "summary": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "affected_count": null,
+    "downstream": [],
+    "sla_status": "unknown",
+    "deadline_minutes": null,
+    "delay_minutes": null,
+    "priority": "high"
+  },
+  "safety": [
+    "Read-only investigation",
+    "History cannot confirm a cause",
+    "Review only. No execution endpoint."
+  ],
+  "preview_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "inputs": {
+      "shown": false,
+      "grounded": false,
+      "confirmed": false,
+      "unique": true,
+      "complete": false,
+      "read_only": true
+    }
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 511,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": true,
+      "named": true,
+      "one_origin": true,
+      "cited_root": true,
+      "scope_bound": true
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": "h1",
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 1
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "withdrawals": [],
+  "release": "2.4.7",
+  "diagnosis_profile": "read-only-investigation",
+  "retrieval19": {
+    "enabled": true,
+    "source_receipt": {
+      "requested": [
+        "failure",
+        "trace",
+        "change",
+        "control",
+        "ci_log"
+      ],
+      "queries": [
+        {
+          "purpose": "failure",
+          "matched": 1,
+          "retrieved": 1
+        },
+        {
+          "purpose": "trace",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "change",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "control",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "ci_log",
+          "matched": 0,
+          "retrieved": 0
+        }
+      ],
+      "records": [
+        {
+          "id": "fetch-tracking-response",
+          "source": "Uploaded JSON record 1",
+          "component": "parcel-scan-refresh",
+          "run_id": "sort-refresh",
+          "line": null,
+          "at": "2026-12-29T17:31:47.131000Z",
+          "observed_at": "2026-12-29T17:31:47.131000Z",
+          "purpose": "failure",
+          "channel": "events",
+          "onset_at": null,
+          "citation": "[Catalog hnngkbnkmcgfeghn]",
+          "report_refs": [
+            "R003"
+          ],
+          "cited_in_diagnosis": true
+        }
+      ],
+      "next_query": "trace"
+    },
+    "next_read": null
+  },
+  "run_id": "sort-refresh",
+  "causal20": {
+    "mechanism": "rate_limited",
+    "mode": "pipeline_direct",
+    "boundary": null,
+    "scope": {
+      "attempt_id": "first",
+      "operation_id": "fetch-tracking",
+      "run_id": "sort-refresh",
+      "started_at": "2026-12-29T15:31:47.131000Z",
+      "cutoff": "2026-12-29T17:31:47.131000Z"
+    },
+    "witnesses": [
+      {
+        "component": "parcel-scan-refresh",
+        "at": "2026-12-29T17:31:47.131000Z",
+        "source": "Uploaded JSON record 1",
+        "detail": "http_status 429 · GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60. · The endpoint refused the operation under a request rate limit.",
+        "record_id": "fetch-tracking-response",
+        "line": null,
+        "onset_at": null,
+        "role": "initiating",
+        "ref": "X20-1"
+      }
+    ],
+    "observations": [],
+    "reasons": [],
+    "paths_found": 1,
+    "coverage": "operator-selected captures"
+  },
+  "semantic22": {
+    "selected": "h1",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "mechanism": "rate_limited",
+        "family": "api",
+        "score": 7,
+        "admissible": true,
+        "refs": [
+          "X20-1"
+        ],
+        "native": true,
+        "model_votes": 0
+      }
+    ]
+  },
+  "investigation23_scope": {
+    "attempt_id": "first",
+    "operation_id": "fetch-tracking"
+  },
+  "sources23": [
+    {
+      "id": "fetch-tracking-response",
+      "source": "Uploaded JSON record 1",
+      "at": "2026-12-29T17:31:47.131000Z",
+      "observed_at": "2026-12-29T17:31:47.131000Z",
+      "component": "parcel-scan-refresh",
+      "kind": "failure",
+      "operation": "fetch-tracking",
+      "detail": "FAILED · 429 · GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60."
+    }
+  ],
+  "workflow23": {
+    "steps": [
+      {
+        "tool": "read_target_outcome",
+        "question": "Which outcome belongs to the alerted attempt?",
+        "records": [
+          "fetch-tracking-response"
+        ],
+        "result": "1 scoped outcome records returned.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_terminal_diagnostics",
+        "question": "Does the failed operation report a specific error or only a failed state?",
+        "records": [
+          "fetch-tracking-response"
+        ],
+        "result": "1 scoped diagnostic records returned.",
+        "pass_no": 2
+      },
+      {
+        "tool": "read_change_history",
+        "question": "Did a prior change affect the same operation?",
+        "records": [],
+        "result": "0 scoped change records returned.",
+        "pass_no": 2
+      }
+    ],
+    "passes": 2,
+    "cutoff": "2026-12-29T17:31:47.131000Z",
+    "scope": {
+      "attempt_id": "first",
+      "operation_id": "fetch-tracking"
+    },
+    "target": "parcel-scan-refresh",
+    "first_failure": "parcel-scan-refresh",
+    "chain": [
+      "fetch-tracking-response"
+    ],
+    "impact": {
+      "severity": "unassessed",
+      "reason": "No business impact or SLA evidence was supplied.",
+      "first_affected": "parcel-scan-refresh"
+    },
+    "monitor_signal": null,
+    "diagnosis": "rate_limited",
+    "initial_assessment": "incident",
+    "outcome_policy": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    },
+    "source_kind": "native-alert-intake",
+    "causal_policy": {
+      "formal": true,
+      "policy": "observed-scoped-causal-receipts-2.4.7",
+      "admitted": [
+        "fetch-tracking-response"
+      ],
+      "cause_roles": [
+        "immediate_mechanism",
+        "reported_cause"
+      ],
+      "context_roles": [
+        "diagnostic_lead",
+        "symptom",
+        "hypothesis",
+        "mitigation",
+        "outcome"
+      ],
+      "proof_sha256": "ab6efa8f43f0ecde6d8ac764dd7eca516294801b83a595a92d92dce4f7f323a7"
+    },
+    "causal_evidence": [
+      {
+        "id": "fetch-tracking-response",
+        "binding": "failed_terminal",
+        "terminal_id": "fetch-tracking-response",
+        "recorded_at": "2026-12-29T17:31:47.131000Z",
+        "observed_at": "2026-12-29T17:31:47.131000Z",
+        "excerpt": "GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60.",
+        "spans": [
+          {
+            "text": "GET /tracking returned HTTP 429 Too Many Requests.",
+            "role": "symptom"
+          },
+          {
+            "text": "Retry-After: 60.",
+            "role": "diagnostic_lead"
+          }
+        ]
+      }
+    ],
+    "source_limits": {
+      "unclocked_records": 0
+    },
+    "scope_fingerprint": "59ec3d8b2ecf6ffc8009b90018236412d6de56a6b4f06368075df5b3131c8070"
+  },
+  "remediation": {
+    "kind": "mechanism_guidance",
+    "status": "investigate",
+    "applied": false,
+    "executable": false,
+    "scope": {
+      "run_id": "sort-refresh",
+      "component": "parcel-scan-refresh"
+    },
+    "target": {
+      "component": "parcel-scan-refresh"
+    },
+    "proposal": "Inspect provider status, request timing, idempotency and retry headers. Review provider recovery, retry spacing and concurrency. Check idempotency before proposing any replay.",
+    "risks": [
+      "Retries can amplify load or duplicate accepted requests."
+    ],
+    "impact": [
+      "No business impact or SLA evidence was supplied."
+    ],
+    "validation": [
+      "Validate a read-only probe and compare error rates, queue age and duplicate counts."
+    ],
+    "rollback": [
+      "Keep the prior request limits and pause any proposed replay."
+    ],
+    "refs": [
+      "fetch-tracking-response"
+    ],
+    "verification": {
+      "formal": true,
+      "policy": "tracewise-remediation-2.3",
+      "version": "4.37.1",
+      "proof_sha256": "28baee0acc802980c17382e88ad5c4fceb1dee2dd09df0171ffea5ee775cc6e8"
+    }
+  },
+  "intake24": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 1,
+    "read_only": true,
+    "decision_cutoff": "2026-12-29T17:31:47.131000Z"
+  },
+  "upload26": {
+    "format": "json",
+    "records": 1,
+    "admitted": 1,
+    "status": "resolved",
+    "warnings": [],
+    "cutoff": "2026-12-29T17:31:47.131000Z",
+    "component": "parcel-scan-refresh",
+    "sha256": "c525fd4ca9957d55617caf7ea3ee52404c993cbff308e535a3ef0802ca0bb8b3",
+    "read_only": true
+  },
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "API rate limited",
+        "status": "supported",
+        "reason": "The endpoint refused the operation under a request rate limit.",
+        "refs": [
+          "fetch-tracking-response"
+        ]
+      },
+      {
+        "title": "False alarm",
+        "status": "ruled_out",
+        "reason": "The target recorded a failed or blocked attempt.",
+        "refs": [
+          "fetch-tracking-response"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-29T17:31:47.131000Z",
+        "title": "Operation failed",
+        "refs": [
+          "fetch-tracking-response"
+        ],
+        "detail": "FAILED · 429 · GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60."
+      }
+    ]
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": true,
+    "missing": [
+      "A verified repair with its supporting evidence is required."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "eb13ad14dff098e1a07d791f4cc3134a0aef373e4d80d119154e6cc7d965cae0"
+  },
+  "review": {
+    "revision": "G483IvU6-6faibr2",
+    "applied": false,
+    "decisions": []
+  },
+  "studio_receipt": {
+    "engine": "Local file",
+    "source_reads": [],
+    "upload": {
+      "format": "json",
+      "records": 1,
+      "admitted": 1,
+      "status": "resolved",
+      "warnings": [],
+      "cutoff": "2026-12-29T17:31:47.131000Z",
+      "component": "parcel-scan-refresh",
+      "preview": [
+        "GET /tracking returned HTTP 429 Too Many Requests. Retry-After: 60."
+      ]
+    },
+    "signal": {
+      "id": "upload-clilfdkcapplnd",
+      "component": "parcel-scan-refresh",
+      "at": "2026-12-29T17:31:47.131000Z"
+    },
+    "version": "2.6.0",
+    "case_id": "upload-clilfdkcapplnd",
+    "source_unchanged": true,
+    "source_sha256": "c525fd4ca9957d55617caf7ea3ee52404c993cbff308e535a3ef0802ca0bb8b3",
+    "verdict": "incident",
+    "cause": "rate_limited",
+    "lean": true,
+    "typed_plan": "mechanism_guidance",
+    "plan_state": "investigate",
+    "changes_applied": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "model_status": "off",
+    "lean_version": "4.37.1",
+    "gate": {
+      "formal": true,
+      "version": "4.37.1",
+      "eligible": false,
+      "authorized": false,
+      "has_claim": false,
+      "advice_supported": false,
+      "citations_bound": true,
+      "missing": [
+        "A verified repair with its supporting evidence is required."
+      ],
+      "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+      "package_sha256": "eb13ad14dff098e1a07d791f4cc3134a0aef373e4d80d119154e6cc7d965cae0"
+    },
+    "cpu_only": true
+  }
+}

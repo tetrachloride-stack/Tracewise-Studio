@@ -1,0 +1,43 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Hub totals are behind schedule"
+  },
+  "alert": {
+    "id": "hub-alert-04",
+    "component": "hub-rollup",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Hub totals are behind schedule",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-04",
+      "attempt_id": "attempt-b",
+      "operation_id": "submit-query"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-04",
+          "component": "hub-rollup",
+          "run_id": "wave-04",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "BigQuery client exception",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "submit-query",
+            "operation": "submit-query",
+            "status": "FAILED",
+            "error_code": "quotaExceeded",
+            "detail": "BigQuery quota exceeded for bytes billed by the project today."
+          }
+        }
+      ]
+    }
+  ]
+}

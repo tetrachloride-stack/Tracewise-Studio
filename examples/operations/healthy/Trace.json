@@ -1,0 +1,232 @@
+{
+  "release": "2.4.7",
+  "case_id": "native-fkkfedncpnjibggideoehm",
+  "cutoff": "2026-12-29T17:31:25.441089Z",
+  "scope": {
+    "attempt_id": "insert-attempt",
+    "operation_id": "insert-parcel-eta"
+  },
+  "verdict": "false_alarm",
+  "confidence": "medium",
+  "intake": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 2,
+    "read_only": true,
+    "decision_cutoff": "2026-12-29T17:31:25.441089Z",
+    "signal_at": "2026-12-29T17:31:25.435444Z"
+  },
+  "steps": [
+    {
+      "tool": "read_target_outcome",
+      "question": "Which outcome belongs to the alerted attempt?",
+      "records": [
+        "live-sqlite-outcome"
+      ],
+      "result": "1 scoped outcome records returned.",
+      "pass_no": 1
+    },
+    {
+      "tool": "read_terminal_diagnostics",
+      "question": "Does the failed operation report a specific error or only a failed state?",
+      "records": [],
+      "result": "0 scoped diagnostic records returned.",
+      "pass_no": 2
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Initiating operation",
+      "status": "refuted",
+      "reason": "The selected attempt finished successfully.",
+      "refs": [
+        "R003"
+      ]
+    }
+  ],
+  "causal_chain": [],
+  "advisory": null,
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Successful execution",
+        "status": "supported",
+        "reason": "The execution record confirms this attempt completed.",
+        "refs": [
+          "live-sqlite-outcome"
+        ]
+      },
+      {
+        "title": "Failed attempt",
+        "status": "ruled_out",
+        "reason": "The terminal outcome for this attempt was a success.",
+        "refs": [
+          "live-sqlite-outcome"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-29T17:31:25.435444Z",
+        "title": "Operation completed",
+        "refs": [
+          "live-sqlite-outcome"
+        ],
+        "detail": "Load parcel ETA · SUCCESS · SQLite committed the accepted parcel ETA row."
+      }
+    ]
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": false,
+    "missing": [
+      "A scoped failed attempt is required.",
+      "A verified repair with its supporting evidence is required.",
+      "Every repair citation must resolve to a retrieved record."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "0ab38ca0a3891cef4e4a7de502d4e8755392e89f97be219a74d79407a80f49d5"
+  },
+  "retrieved": [
+    {
+      "id": "live-sqlite-outcome",
+      "source": "Live SQLite execution",
+      "at": "2026-12-29T17:31:25.435444Z",
+      "observed_at": "2026-12-29T17:31:25.441089Z",
+      "component": "parcel-ingest",
+      "kind": "failure",
+      "operation": "insert-parcel-eta",
+      "detail": "Load parcel ETA · SUCCESS · SQLite committed the accepted parcel ETA row."
+    }
+  ],
+  "missing": [],
+  "source_limits": {
+    "unclocked_records": 0
+  },
+  "monitor_signal": {
+    "name": "Rows rejected by SQLite",
+    "unit": "rows",
+    "value": 0,
+    "minimum": null,
+    "maximum": 0.5,
+    "breach": false
+  },
+  "outcome_policy": {
+    "formal": true,
+    "policy": "native-outcome-2.4.2",
+    "verdict": "false_alarm",
+    "scope_resolved": true,
+    "terminal_conflict": false,
+    "terminal_failure": false,
+    "terminal_success": true,
+    "business_breach": false,
+    "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 15,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": false,
+      "named": false,
+      "one_origin": false,
+      "cited_root": false,
+      "scope_bound": false
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": null,
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 0
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "false_alarm",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": false,
+      "terminal_success": true,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "causal_policy": {
+    "formal": false,
+    "policy": "observed-scoped-causal-receipts-2.4.7",
+    "admitted": [],
+    "cause_roles": [
+      "immediate_mechanism",
+      "reported_cause"
+    ],
+    "context_roles": [
+      "diagnostic_lead",
+      "symptom",
+      "hypothesis",
+      "mitigation",
+      "outcome"
+    ]
+  },
+  "causal_evidence": [],
+  "approval_status": "pending_review",
+  "repair_comparison": null,
+  "local_evidence_view": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 2,
+    "elapsed_ms": 2031.649,
+    "main_calls": 2,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 0,
+    "observed_step_diagnostics": 0,
+    "input_records": 1,
+    "changes_applied": 0,
+    "workflow_ms": 2633,
+    "provider_reads": 3,
+    "loopback_platform_reads": 3
+  },
+  "review": {
+    "revision": "Hfu3GqGpWI34a5Kb",
+    "applied": false,
+    "decisions": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "record-scan-response",
+  "timestamp": "2026-12-29T17:32:00.799+00:00",
+  "observed_at": "2026-12-29T17:32:00.799+00:00",
+  "component": "parcel-scan-refresh",
+  "run_id": "sort-refresh",
+  "attempt_id": "first",
+  "operation_id": "record-scan",
+  "status": "FAILED",
+  "message": "SQLite INSERT into scans failed. FOREIGN KEY constraint failed",
+  "error_code": "SQLITE_CONSTRAINT_FOREIGNKEY"
+}

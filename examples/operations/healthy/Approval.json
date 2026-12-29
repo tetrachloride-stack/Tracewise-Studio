@@ -1,0 +1,616 @@
+{
+  "id": "native-fkkfedncpnjibggideoehm",
+  "at": "2026-12-29T17:31:25.441089Z",
+  "target": "parcel-ingest",
+  "component": "Unresolved",
+  "family": "unknown",
+  "domain": "Cleared signal",
+  "summary": "Cleared signal",
+  "verdict": "false_alarm",
+  "severity": "low",
+  "severity_reason": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+  "confidence": "medium",
+  "cause": "The selected attempt finished successfully.",
+  "cause_status": "unresolved",
+  "dependency": {
+    "nodes": [
+      {
+        "id": "parcel-ingest",
+        "role": "target"
+      }
+    ],
+    "edges": []
+  },
+  "chain": [
+    {
+      "text": "The selected attempt finished successfully.",
+      "refs": [
+        "R003"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "live-sqlite-outcome",
+      "source": "Live SQLite execution",
+      "at": "2026-12-29T17:31:25.435444Z",
+      "observed_at": "2026-12-29T17:31:25.441089Z",
+      "component": "parcel-ingest",
+      "kind": "failure",
+      "operation": "insert-parcel-eta",
+      "detail": "Load parcel ETA · SUCCESS · SQLite committed the accepted parcel ETA row."
+    },
+    {
+      "id": "I11",
+      "source": "Declared impact and valid dependencies",
+      "at": "2026-12-29T17:31:25.441089Z",
+      "detail": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured."
+    },
+    {
+      "id": "R001",
+      "source": "Observe",
+      "detail": "parcel-ingest · External signal. Observed signal = None .",
+      "at": "2026-12-29T17:31:25.441089Z"
+    },
+    {
+      "id": "R002",
+      "source": "Lineage",
+      "detail": "No dependencies declared.",
+      "at": "2026-12-29T17:31:25.441089Z"
+    },
+    {
+      "id": "R003",
+      "source": "Execution record",
+      "detail": "parcel-ingest · success · status SUCCESS · operation Load parcel ETA · operation id insert-parcel-eta · attempt id insert-attempt · detail [Catalog ecmlmanolninjajb] SQLite committed the accepted parcel ETA row. · message SQLite committed the accepted parcel ETA row. · onset 2026-12-29T17:31:25.435444Z",
+      "at": "2026-12-29T17:31:25.441089Z"
+    }
+  ],
+  "triggers": [],
+  "warnings": [],
+  "trace": [
+    {
+      "action": "Observe target signal",
+      "reason": "Read the alert and its scoped terminal outcome.",
+      "refs": [
+        "R003"
+      ]
+    },
+    {
+      "action": "Stop for human review",
+      "reason": "The investigation has no permission to execute changes.",
+      "refs": [
+        "R003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Initiating operation",
+      "status": "refuted",
+      "reason": "The selected attempt finished successfully.",
+      "refs": [
+        "R003"
+      ]
+    }
+  ],
+  "citations": [
+    "R003"
+  ],
+  "impact_refs": [],
+  "clear_refs": [
+    "R003"
+  ],
+  "witness_refs": [],
+  "conflict": false,
+  "missing": [],
+  "approval": {
+    "status": "pending_review",
+    "executable": false,
+    "applied": false,
+    "choices": [
+      "Approve",
+      "Reject",
+      "Request more investigation"
+    ],
+    "proposal": "Record the successful attempt and monitor the next comparison.",
+    "risks": [
+      "A guessed remediation may hide the initiating fault."
+    ],
+    "validation": [
+      "Compare a successful attempt under the same workflow or data contract."
+    ],
+    "rollback": [
+      "Preserve the original source records and deployment."
+    ],
+    "impact": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "change": null
+  },
+  "group": "native-fkkfedncpnjibggideoehm",
+  "recovery": {
+    "status": "unobserved",
+    "active": [],
+    "unresolved": [],
+    "matches": [],
+    "comparisons": 0,
+    "formal": true,
+    "lean_version": "4.37.1"
+  },
+  "monitor": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 2,
+    "elapsed_ms": 2031.649,
+    "main_calls": 2,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 0,
+    "observed_step_diagnostics": 0,
+    "input_records": 1,
+    "changes_applied": 0,
+    "workflow_ms": 2633,
+    "provider_reads": 3,
+    "loopback_platform_reads": 3
+  },
+  "gate": {
+    "formal": true,
+    "lean_version": "4.37.1",
+    "review_only": true,
+    "inputs": {
+      "linked": true,
+      "consistent": false,
+      "incident": false,
+      "clear": true,
+      "attributed": false,
+      "witnessed": false,
+      "strong": false,
+      "review": true
+    }
+  },
+  "rounds": 1,
+  "version": "2.4.7",
+  "signal": {
+    "mode": "supplied signal",
+    "leads": []
+  },
+  "planner": [],
+  "contributors": [],
+  "alerts": [
+    "native-fkkfedncpnjibggideoehm"
+  ],
+  "related": [],
+  "impact": {
+    "summary": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "affected_count": null,
+    "downstream": [],
+    "sla_status": "unknown",
+    "deadline_minutes": null,
+    "delay_minutes": null,
+    "priority": "low"
+  },
+  "safety": [
+    "Read-only investigation",
+    "History cannot confirm a cause",
+    "Review only. No execution endpoint."
+  ],
+  "preview_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "inputs": {
+      "shown": false,
+      "grounded": false,
+      "confirmed": false,
+      "unique": true,
+      "complete": true,
+      "read_only": true
+    }
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 15,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": false,
+      "named": false,
+      "one_origin": false,
+      "cited_root": false,
+      "scope_bound": false
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": null,
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 0
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "false_alarm",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": false,
+      "terminal_success": true,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "withdrawals": [],
+  "release": "2.4.7",
+  "diagnosis_profile": "read-only-investigation",
+  "retrieval19": {
+    "enabled": true,
+    "source_receipt": {
+      "requested": [
+        "failure",
+        "trace",
+        "change",
+        "control",
+        "ci_log"
+      ],
+      "queries": [
+        {
+          "purpose": "failure",
+          "matched": 1,
+          "retrieved": 1
+        },
+        {
+          "purpose": "trace",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "change",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "control",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "ci_log",
+          "matched": 0,
+          "retrieved": 0
+        }
+      ],
+      "records": [
+        {
+          "id": "live-sqlite-outcome",
+          "source": "Live SQLite execution",
+          "component": "parcel-ingest",
+          "run_id": "native-fkkfedncpnjibggideoehm",
+          "line": null,
+          "at": "2026-12-29T17:31:25.435444Z",
+          "observed_at": "2026-12-29T17:31:25.441089Z",
+          "purpose": "failure",
+          "channel": "events",
+          "onset_at": null,
+          "citation": "[Catalog ecmlmanolninjajb]",
+          "report_refs": [
+            "R003"
+          ],
+          "cited_in_diagnosis": true
+        }
+      ],
+      "next_query": "trace"
+    },
+    "next_read": null
+  },
+  "run_id": "native-fkkfedncpnjibggideoehm",
+  "causal20": {
+    "mechanism": null,
+    "mode": null,
+    "boundary": null,
+    "scope": null,
+    "witnesses": [],
+    "observations": [],
+    "reasons": [
+      "Select one failed terminal for the affected attempt. Check for a successful retry or conflicting outcomes."
+    ],
+    "paths_found": 0,
+    "coverage": "operator-selected captures"
+  },
+  "semantic22": {
+    "selected": null,
+    "hypotheses": []
+  },
+  "investigation23_scope": {
+    "attempt_id": "insert-attempt",
+    "operation_id": "insert-parcel-eta"
+  },
+  "sources23": [
+    {
+      "id": "live-sqlite-outcome",
+      "source": "Live SQLite execution",
+      "at": "2026-12-29T17:31:25.435444Z",
+      "observed_at": "2026-12-29T17:31:25.441089Z",
+      "component": "parcel-ingest",
+      "kind": "failure",
+      "operation": "insert-parcel-eta",
+      "detail": "Load parcel ETA · SUCCESS · SQLite committed the accepted parcel ETA row."
+    }
+  ],
+  "workflow23": {
+    "steps": [
+      {
+        "tool": "read_target_outcome",
+        "question": "Which outcome belongs to the alerted attempt?",
+        "records": [
+          "live-sqlite-outcome"
+        ],
+        "result": "1 scoped outcome records returned.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_terminal_diagnostics",
+        "question": "Does the failed operation report a specific error or only a failed state?",
+        "records": [],
+        "result": "0 scoped diagnostic records returned.",
+        "pass_no": 2
+      }
+    ],
+    "passes": 2,
+    "cutoff": "2026-12-29T17:31:25.441089Z",
+    "scope": {
+      "attempt_id": "insert-attempt",
+      "operation_id": "insert-parcel-eta"
+    },
+    "target": "parcel-ingest",
+    "first_failure": null,
+    "chain": [],
+    "impact": {
+      "severity": "unassessed",
+      "reason": "No business impact or SLA evidence was supplied.",
+      "first_affected": "parcel-ingest"
+    },
+    "monitor_signal": {
+      "name": "Rows rejected by SQLite",
+      "unit": "rows",
+      "value": 0,
+      "minimum": null,
+      "maximum": 0.5,
+      "breach": false
+    },
+    "diagnosis": null,
+    "initial_assessment": "false_alarm",
+    "outcome_policy": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "false_alarm",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": false,
+      "terminal_success": true,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    },
+    "source_kind": "native-alert-intake",
+    "causal_policy": {
+      "formal": false,
+      "policy": "observed-scoped-causal-receipts-2.4.7",
+      "admitted": [],
+      "cause_roles": [
+        "immediate_mechanism",
+        "reported_cause"
+      ],
+      "context_roles": [
+        "diagnostic_lead",
+        "symptom",
+        "hypothesis",
+        "mitigation",
+        "outcome"
+      ]
+    },
+    "causal_evidence": [],
+    "source_limits": {
+      "unclocked_records": 0
+    },
+    "scope_fingerprint": "1d489d8a8c10e0f5fa6187f476fa96a6b3fb25315a4a912453d571def8978b29"
+  },
+  "remediation": {
+    "kind": "successful_attempt",
+    "status": "observe",
+    "applied": false,
+    "executable": false,
+    "scope": {
+      "run_id": "native-fkkfedncpnjibggideoehm",
+      "component": "Unresolved"
+    },
+    "target": {
+      "component": "Unresolved"
+    },
+    "proposal": "Review the successful run and record its completion against the original signal.",
+    "risks": [],
+    "impact": [],
+    "validation": [
+      "Confirm that the selected run completed and the output remains within its freshness target."
+    ],
+    "rollback": [],
+    "refs": [],
+    "verification": {
+      "formal": true,
+      "policy": "tracewise-remediation-2.3",
+      "version": "4.37.1",
+      "proof_sha256": "28baee0acc802980c17382e88ad5c4fceb1dee2dd09df0171ffea5ee775cc6e8"
+    }
+  },
+  "intake24": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 2,
+    "read_only": true,
+    "decision_cutoff": "2026-12-29T17:31:25.441089Z",
+    "signal_at": "2026-12-29T17:31:25.435444Z"
+  },
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Successful execution",
+        "status": "supported",
+        "reason": "The execution record confirms this attempt completed.",
+        "refs": [
+          "live-sqlite-outcome"
+        ]
+      },
+      {
+        "title": "Failed attempt",
+        "status": "ruled_out",
+        "reason": "The terminal outcome for this attempt was a success.",
+        "refs": [
+          "live-sqlite-outcome"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-29T17:31:25.435444Z",
+        "title": "Operation completed",
+        "refs": [
+          "live-sqlite-outcome"
+        ],
+        "detail": "Load parcel ETA · SUCCESS · SQLite committed the accepted parcel ETA row."
+      }
+    ]
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "live_local_source": {
+    "engine": "SQLite 3.55.0",
+    "reads": [
+      "/signal",
+      "/outcome",
+      "/contract"
+    ],
+    "cloud_calls": 0,
+    "read_only": true
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": false,
+    "missing": [
+      "A scoped failed attempt is required.",
+      "A verified repair with its supporting evidence is required.",
+      "Every repair citation must resolve to a retrieved record."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "0ab38ca0a3891cef4e4a7de502d4e8755392e89f97be219a74d79407a80f49d5"
+  },
+  "review": {
+    "revision": "Hfu3GqGpWI34a5Kb",
+    "applied": false,
+    "decisions": []
+  },
+  "studio_receipt": {
+    "engine": "SQLite 3.55.0",
+    "synthetic": false,
+    "source_reads": [
+      "/signal",
+      "/outcome",
+      "/contract"
+    ],
+    "signal": {
+      "id": "live-cdb9a00973084472a308a89326d61d84",
+      "component": "parcel-ingest",
+      "at": "2026-12-29T17:31:25.435444Z",
+      "title": "Parcel ETA ingest monitor",
+      "target": {
+        "provider": "export",
+        "run_id": "live-cdb9a00973084472a308a89326d61d84",
+        "attempt_id": "insert-attempt",
+        "operation_id": "insert-parcel-eta"
+      },
+      "metric": {
+        "name": "Rows rejected by SQLite",
+        "unit": "rows",
+        "max": 0.5,
+        "value": 0
+      }
+    },
+    "outcome": {
+      "run_id": "live-cdb9a00973084472a308a89326d61d84",
+      "started": "2026-12-29T17:31:25.434457Z",
+      "ended": "2026-12-29T17:31:25.435444Z",
+      "state": "SUCCESS",
+      "error": null,
+      "actual_type": "INTEGER"
+    },
+    "contract": {
+      "run_id": "live-cdb9a00973084472a308a89326d61d84",
+      "dataset": "parcel_eta",
+      "column": "eta_epoch",
+      "expected_type": "INTEGER",
+      "repo": "tracewise/local-demo",
+      "path": "demo_live24.py",
+      "contract_revision": "bb46c575499e63b6"
+    },
+    "sqlite_error": null,
+    "version": "2.6.0",
+    "case_id": "native-fkkfedncpnjibggideoehm",
+    "source_unchanged": true,
+    "source_sha256": "5c534b80731a751e2c36088fc2b9c75a26606ccc3793c31b72cf1371014a3ad9",
+    "verdict": "false_alarm",
+    "cause": null,
+    "lean": true,
+    "typed_plan": "successful_attempt",
+    "plan_state": "observe",
+    "changes_applied": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "model_status": "off",
+    "lean_version": "4.37.1",
+    "gate": {
+      "formal": true,
+      "version": "4.37.1",
+      "eligible": false,
+      "authorized": false,
+      "has_claim": false,
+      "advice_supported": false,
+      "citations_bound": false,
+      "missing": [
+        "A scoped failed attempt is required.",
+        "A verified repair with its supporting evidence is required.",
+        "Every repair citation must resolve to a retrieved record."
+      ],
+      "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+      "package_sha256": "0ab38ca0a3891cef4e4a7de502d4e8755392e89f97be219a74d79407a80f49d5"
+    },
+    "cpu_only": true,
+    "database_unchanged": true
+  }
+}

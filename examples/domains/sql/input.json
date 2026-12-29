@@ -1,0 +1,43 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Trailer allocation view is stale"
+  },
+  "alert": {
+    "id": "hub-alert-03",
+    "component": "load-planner",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Trailer allocation view is stale",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-03",
+      "attempt_id": "attempt-b",
+      "operation_id": "refresh-trailers"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-03",
+          "component": "load-planner",
+          "run_id": "wave-03",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "PostgreSQL server error",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "refresh-trailers",
+            "operation": "refresh-trailers",
+            "status": "FAILED",
+            "sqlstate": "40P01",
+            "detail": "deadlock detected while updating the assignments table. The database rolled back this transaction."
+          }
+        }
+      ]
+    }
+  ]
+}

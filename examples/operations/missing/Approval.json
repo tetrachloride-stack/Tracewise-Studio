@@ -1,0 +1,689 @@
+{
+  "id": "raw-missing-receipt",
+  "at": "2026-12-28T08:57:00Z",
+  "target": "eta-freshness-monitor",
+  "component": "Unresolved",
+  "family": "unknown",
+  "domain": "Origin unresolved",
+  "summary": "Origin unresolved",
+  "verdict": "incident",
+  "severity": "unknown",
+  "severity_reason": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured.",
+  "confidence": "low",
+  "cause": "The selected attempt has a failed outcome. Its underlying mechanism is unresolved.",
+  "cause_status": "unresolved",
+  "dependency": {
+    "nodes": [
+      {
+        "id": "dispatch-planning-dashboard",
+        "role": "downstream"
+      },
+      {
+        "id": "dispatch-warehouse-load",
+        "role": "upstream"
+      },
+      {
+        "id": "eta-freshness-monitor",
+        "role": "target"
+      }
+    ],
+    "edges": [
+      {
+        "from": "dispatch-warehouse-load",
+        "to": "eta-freshness-monitor",
+        "role": "dependency",
+        "refs": [
+          "R003"
+        ]
+      },
+      {
+        "from": "eta-freshness-monitor",
+        "to": "dispatch-planning-dashboard",
+        "role": "potential",
+        "refs": [
+          "R003"
+        ]
+      }
+    ]
+  },
+  "chain": [
+    {
+      "text": "A terminal outcome or a verified failure path is still missing.",
+      "refs": [
+        "R001"
+      ]
+    },
+    {
+      "text": "Concrete messages from the scoped operations are available for review.",
+      "refs": [
+        "D20-1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "D20-1",
+      "at": "2026-12-28T08:56:00Z",
+      "source": "Scoped diagnostic",
+      "detail": "eta-freshness-monitor · Fixture freshness monitor · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+    },
+    {
+      "id": "R004",
+      "source": "Execution record",
+      "detail": "eta-freshness-monitor · info · status BLOCKED · operation check-eta-freshness · operation id check-eta-freshness · attempt id eta-attempt-a · detail [Catalog jnmommbaogkloggh] The monitored parcel ETA partition is stale after the scheduled warehouse write failed. · message The monitored parcel ETA partition is stale after the scheduled warehouse write failed.",
+      "at": "2026-12-28T08:56:00Z"
+    },
+    {
+      "id": "eta-sla-breach",
+      "source": "Fixture freshness monitor",
+      "at": "2026-12-28T08:56:00Z",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "component": "eta-freshness-monitor",
+      "kind": "failure",
+      "operation": "check-eta-freshness",
+      "detail": "check-eta-freshness · BLOCKED · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+    },
+    {
+      "id": "I11",
+      "source": "Declared impact and valid dependencies",
+      "at": "2026-12-28T08:57:00Z",
+      "detail": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured."
+    },
+    {
+      "id": "R001",
+      "source": "Observe",
+      "detail": "eta-freshness-monitor · External signal. Observed signal = None .",
+      "at": "2026-12-28T08:57:00Z"
+    },
+    {
+      "id": "R002",
+      "source": "Check dependency intervals",
+      "detail": "Snapshot at 2026-12-28T08:57:00Z. 0 inactive edges excluded.",
+      "at": "2026-12-28T08:57:00Z"
+    },
+    {
+      "id": "R003",
+      "source": "Lineage",
+      "detail": "dispatch-warehouse-load → eta-freshness-monitor | eta-freshness-monitor → dispatch-planning-dashboard",
+      "at": "2026-12-28T08:57:00Z"
+    }
+  ],
+  "triggers": [],
+  "warnings": [],
+  "trace": [
+    {
+      "action": "Observe target signal",
+      "reason": "Read the alert and its scoped terminal outcome.",
+      "refs": [
+        "R001"
+      ]
+    },
+    {
+      "action": "Read scoped diagnostics",
+      "reason": "Review the source records from this run.",
+      "refs": [
+        "D20-1"
+      ]
+    },
+    {
+      "action": "Request scoped evidence",
+      "reason": "Export the unique operation or span referenced by the blocking pointer.",
+      "refs": [
+        "R001"
+      ]
+    },
+    {
+      "action": "Stop for human review",
+      "reason": "The investigation has no permission to execute changes.",
+      "refs": [
+        "R001"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Initiating operation",
+      "status": "open",
+      "reason": "A terminal outcome or a verified failure path is still missing.",
+      "refs": [
+        "R001"
+      ]
+    }
+  ],
+  "citations": [
+    "eta-sla-breach",
+    "R001"
+  ],
+  "impact_refs": [
+    "eta-sla-breach"
+  ],
+  "clear_refs": [],
+  "witness_refs": [],
+  "conflict": false,
+  "missing": [
+    "Export the missing upstream failure receipt with its native operation and attempt IDs.",
+    "Export the unique operation or span referenced by the blocking pointer.",
+    "Check the failed operation against the selected run and the available evidence cutoff."
+  ],
+  "approval": {
+    "status": "pending_review",
+    "executable": false,
+    "applied": false,
+    "choices": [
+      "Approve",
+      "Reject",
+      "Request more investigation"
+    ],
+    "proposal": "Hold changes and collect the missing operation evidence.",
+    "risks": [
+      "A guessed remediation may hide the initiating fault."
+    ],
+    "validation": [
+      "Compare a successful attempt under the same workflow or data contract."
+    ],
+    "rollback": [
+      "Preserve the original source records and deployment."
+    ],
+    "impact": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured. Check dispatch-planning-dashboard.",
+    "change": null
+  },
+  "group": "raw-missing-receipt",
+  "recovery": {
+    "status": "unobserved",
+    "active": [],
+    "unresolved": [],
+    "matches": [],
+    "comparisons": 0,
+    "formal": true,
+    "lean_version": "4.37.1"
+  },
+  "monitor": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 4,
+    "elapsed_ms": 2571.412,
+    "main_calls": 3,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 0,
+    "observed_step_diagnostics": 1,
+    "input_records": 1,
+    "changes_applied": 0,
+    "workflow_ms": 2574
+  },
+  "gate": {
+    "formal": true,
+    "lean_version": "4.37.1",
+    "review_only": true,
+    "inputs": {
+      "linked": true,
+      "consistent": false,
+      "incident": false,
+      "clear": false,
+      "attributed": false,
+      "witnessed": false,
+      "strong": false,
+      "review": true
+    }
+  },
+  "rounds": 1,
+  "version": "2.4.7",
+  "signal": {
+    "mode": "supplied signal",
+    "leads": []
+  },
+  "planner": [],
+  "contributors": [],
+  "alerts": [
+    "raw-missing-receipt"
+  ],
+  "related": [],
+  "impact": {
+    "summary": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 1. Financial loss is unmeasured.",
+    "affected_count": null,
+    "downstream": [
+      "dispatch-planning-dashboard"
+    ],
+    "sla_status": "unknown",
+    "deadline_minutes": null,
+    "delay_minutes": null,
+    "priority": "unknown"
+  },
+  "safety": [
+    "Read-only investigation",
+    "History cannot confirm a cause",
+    "Review only. No execution endpoint."
+  ],
+  "preview_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "inputs": {
+      "shown": false,
+      "grounded": false,
+      "confirmed": false,
+      "unique": true,
+      "complete": false,
+      "read_only": true
+    }
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 15,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": false,
+      "named": false,
+      "one_origin": false,
+      "cited_root": false,
+      "scope_bound": false
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": null,
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 0
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": true,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "withdrawals": [],
+  "release": "2.4.7",
+  "diagnosis_profile": "read-only-investigation",
+  "retrieval19": {
+    "enabled": true,
+    "source_receipt": {
+      "requested": [
+        "failure",
+        "trace",
+        "change",
+        "control",
+        "ci_log"
+      ],
+      "queries": [
+        {
+          "purpose": "failure",
+          "matched": 1,
+          "retrieved": 1
+        },
+        {
+          "purpose": "trace",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "change",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "control",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "ci_log",
+          "matched": 0,
+          "retrieved": 0
+        }
+      ],
+      "records": [
+        {
+          "id": "eta-sla-breach",
+          "source": "Fixture freshness monitor",
+          "component": "eta-freshness-monitor",
+          "run_id": "dispatch-warehouse-refresh",
+          "line": null,
+          "at": "2026-12-28T08:56:00Z",
+          "observed_at": "2026-12-28T08:56:00Z",
+          "purpose": "failure",
+          "channel": "events",
+          "onset_at": null,
+          "citation": "[Catalog jnmommbaogkloggh]",
+          "report_refs": [
+            "R004"
+          ],
+          "cited_in_diagnosis": false
+        }
+      ],
+      "next_query": "trace"
+    },
+    "next_read": null
+  },
+  "run_id": "dispatch-warehouse-refresh",
+  "causal20": {
+    "mechanism": null,
+    "mode": null,
+    "boundary": null,
+    "scope": null,
+    "witnesses": [],
+    "observations": [
+      {
+        "component": "eta-freshness-monitor",
+        "at": "2026-12-28T08:56:00Z",
+        "source": "Fixture freshness monitor",
+        "detail": "The monitored parcel ETA partition is stale after the scheduled warehouse write failed.",
+        "record_id": "eta-sla-breach",
+        "line": null,
+        "onset_at": null,
+        "role": "observation",
+        "ref": "D20-1"
+      }
+    ],
+    "reasons": [
+      "Export the unique operation or span referenced by the blocking pointer."
+    ],
+    "paths_found": 0,
+    "coverage": "operator-selected captures"
+  },
+  "semantic22": {
+    "selected": null,
+    "hypotheses": []
+  },
+  "investigation23_scope": {
+    "attempt_id": "eta-attempt-a",
+    "operation_id": "check-eta-freshness"
+  },
+  "sources23": [
+    {
+      "id": "eta-sla-breach",
+      "source": "Fixture freshness monitor",
+      "at": "2026-12-28T08:56:00Z",
+      "observed_at": "2026-12-28T08:56:00Z",
+      "component": "eta-freshness-monitor",
+      "kind": "failure",
+      "operation": "check-eta-freshness",
+      "detail": "check-eta-freshness · BLOCKED · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+    }
+  ],
+  "workflow23": {
+    "steps": [
+      {
+        "tool": "read_target_outcome",
+        "question": "Which outcome belongs to the alerted attempt?",
+        "records": [
+          "eta-sla-breach"
+        ],
+        "result": "1 scoped outcome records returned.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_blocking_operation",
+        "question": "Which upstream operation blocked the current failure?",
+        "records": [],
+        "result": "No unique, time-valid failed operation matches the pointer.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_terminal_diagnostics",
+        "question": "Does the failed operation report a specific error or only a failed state?",
+        "records": [
+          "eta-sla-breach"
+        ],
+        "result": "1 scoped diagnostic records returned.",
+        "pass_no": 2
+      },
+      {
+        "tool": "read_change_history",
+        "question": "Did a prior change affect the same operation?",
+        "records": [],
+        "result": "0 scoped change records returned.",
+        "pass_no": 2
+      }
+    ],
+    "passes": 2,
+    "cutoff": "2026-12-28T08:57:00Z",
+    "scope": {
+      "attempt_id": "eta-attempt-a",
+      "operation_id": "check-eta-freshness"
+    },
+    "target": "eta-freshness-monitor",
+    "first_failure": null,
+    "chain": [],
+    "impact": {
+      "severity": "medium",
+      "first_affected": "eta-freshness-monitor",
+      "resource": "",
+      "lag_minutes": 57,
+      "sla_minutes": 30,
+      "breach": true,
+      "downstream": [
+        "dispatch-planning-dashboard"
+      ],
+      "reason": "The alert reports 57 minutes of freshness lag against a 30-minute SLA.",
+      "source": "Supplied freshness alert"
+    },
+    "monitor_signal": {
+      "name": "Parcel ETA freshness lag",
+      "unit": "minutes",
+      "value": 57,
+      "minimum": null,
+      "maximum": 30,
+      "breach": true
+    },
+    "diagnosis": null,
+    "initial_assessment": "insufficient_evidence",
+    "outcome_policy": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": true,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    },
+    "source_kind": "native-alert-intake",
+    "causal_policy": {
+      "formal": false,
+      "policy": "observed-scoped-causal-receipts-2.4.7",
+      "admitted": [],
+      "cause_roles": [
+        "immediate_mechanism",
+        "reported_cause"
+      ],
+      "context_roles": [
+        "diagnostic_lead",
+        "symptom",
+        "hypothesis",
+        "mitigation",
+        "outcome"
+      ]
+    },
+    "causal_evidence": [],
+    "source_limits": {
+      "unclocked_records": 0
+    },
+    "scope_fingerprint": "196e3b1c3cfb3a86d428472af938268050e72f57750eb5b82056f9700e38a7d0"
+  },
+  "remediation": {
+    "kind": "missing_evidence",
+    "status": "investigate",
+    "applied": false,
+    "executable": false,
+    "scope": {
+      "run_id": "dispatch-warehouse-refresh",
+      "component": "Unresolved"
+    },
+    "target": {},
+    "proposal": "Retrieve the recorded failed operation, its attempt identifier, and the terminal diagnostic before proposing a change.",
+    "risks": [
+      "An unverified change could hide the fault."
+    ],
+    "impact": [],
+    "validation": [
+      "Check the failed operation against the selected run and the available evidence cutoff."
+    ],
+    "rollback": [
+      "Preserve the current configuration."
+    ],
+    "refs": [],
+    "verification": {
+      "formal": true,
+      "policy": "tracewise-remediation-2.3",
+      "version": "4.37.1",
+      "proof_sha256": "28baee0acc802980c17382e88ad5c4fceb1dee2dd09df0171ffea5ee775cc6e8"
+    }
+  },
+  "intake24": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 1,
+    "read_only": true,
+    "decision_cutoff": "2026-12-28T08:57:00Z"
+  },
+  "upload26": {
+    "format": "json",
+    "records": 1,
+    "admitted": 1,
+    "status": "resolved",
+    "warnings": [],
+    "cutoff": "2026-12-28T08:57:00Z",
+    "component": "eta-freshness-monitor",
+    "sha256": "6229f8976fc43932ca681af0fe5db212a3c1e0d4c505970caf5d5cc3d1fc674f",
+    "read_only": true
+  },
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Cause unresolved",
+        "status": "open",
+        "refs": [
+          "eta-sla-breach"
+        ],
+        "reason": "Export the missing upstream failure receipt with its native operation and attempt IDs."
+      },
+      {
+        "title": "False alarm",
+        "status": "ruled_out",
+        "reason": "The target recorded a failed or blocked attempt.",
+        "refs": [
+          "eta-sla-breach"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-28T08:56:00Z",
+        "title": "Fixture freshness monitor",
+        "refs": [
+          "eta-sla-breach"
+        ],
+        "detail": "check-eta-freshness · BLOCKED · The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+      }
+    ]
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": false,
+    "missing": [
+      "A verified repair with its supporting evidence is required.",
+      "Every repair citation must resolve to a retrieved record."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "19e7f6892b7df566348d85b8569174e30e2f8000001d5228cefbdb3eb877ed40"
+  },
+  "review": {
+    "revision": "Pt8-QKoc_Z15M9hM",
+    "applied": false,
+    "decisions": []
+  },
+  "studio_receipt": {
+    "engine": "Local file",
+    "source_reads": [],
+    "upload": {
+      "format": "json",
+      "records": 1,
+      "admitted": 1,
+      "status": "resolved",
+      "warnings": [],
+      "cutoff": "2026-12-28T08:57:00Z",
+      "component": "eta-freshness-monitor",
+      "preview": [
+        "The monitored parcel ETA partition is stale after the scheduled warehouse write failed."
+      ]
+    },
+    "signal": {
+      "id": "raw-missing-receipt",
+      "component": "eta-freshness-monitor",
+      "at": "2026-12-28T08:57:00Z"
+    },
+    "version": "2.6.0",
+    "case_id": "raw-missing-receipt",
+    "source_unchanged": true,
+    "source_sha256": "6229f8976fc43932ca681af0fe5db212a3c1e0d4c505970caf5d5cc3d1fc674f",
+    "verdict": "incident",
+    "cause": null,
+    "lean": true,
+    "typed_plan": "missing_evidence",
+    "plan_state": "investigate",
+    "changes_applied": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "model_status": "off",
+    "lean_version": "4.37.1",
+    "gate": {
+      "formal": true,
+      "version": "4.37.1",
+      "eligible": false,
+      "authorized": false,
+      "has_claim": false,
+      "advice_supported": false,
+      "citations_bound": false,
+      "missing": [
+        "A verified repair with its supporting evidence is required.",
+        "Every repair citation must resolve to a retrieved record."
+      ],
+      "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+      "package_sha256": "19e7f6892b7df566348d85b8569174e30e2f8000001d5228cefbdb3eb877ed40"
+    },
+    "cpu_only": true
+  }
+}

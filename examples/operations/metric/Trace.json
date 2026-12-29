@@ -1,0 +1,244 @@
+{
+  "release": "2.4.7",
+  "case_id": "metric-dfjmhkcnolcbnf",
+  "cutoff": "2026-12-29T08:11:00Z",
+  "scope": {},
+  "verdict": "insufficient_evidence",
+  "confidence": "low",
+  "intake": {
+    "schema": "tracewise.intake.v1",
+    "status": "incomplete",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [
+      "Supply the native outcome and matching run, attempt and operation IDs."
+    ],
+    "source_captures": 0,
+    "records_admitted": 0,
+    "read_only": true,
+    "decision_cutoff": "2026-12-29T08:11:00Z"
+  },
+  "upload26": {
+    "format": "csv",
+    "records": 12,
+    "admitted": 0,
+    "status": "incomplete",
+    "component": "metric-series",
+    "cutoff": "2026-12-29T08:11:00Z",
+    "warnings": [
+      "Attach matching execution records to identify a failed operation or justify a repair."
+    ],
+    "metric": {
+      "name": "Uploaded measurement",
+      "unit": "",
+      "value": 61.0,
+      "sample_size": 11,
+      "baseline": 21.0,
+      "lower": 15.8109,
+      "upper": 26.1891,
+      "flagged": true,
+      "minimum": null,
+      "maximum": null,
+      "breach": null,
+      "values": [
+        21.0,
+        23.0,
+        19.0,
+        20.0,
+        22.0,
+        20.0,
+        19.0,
+        21.0,
+        23.0,
+        24.0,
+        21.0,
+        61.0
+      ],
+      "start": "2026-12-29T08:00:00Z",
+      "end": "2026-12-29T08:11:00Z"
+    },
+    "sha256": "50eb1f322d981e076f495d871eb50761e549e8fb661c8d9b8587f8d9f1de3075",
+    "read_only": true
+  },
+  "steps": [
+    {
+      "tool": "read_target_outcome",
+      "question": "Which outcome belongs to the alerted attempt?",
+      "records": [],
+      "result": "0 scoped outcome records returned.",
+      "pass_no": 1
+    },
+    {
+      "tool": "read_terminal_diagnostics",
+      "question": "Does the failed operation report a specific error or only a failed state?",
+      "records": [],
+      "result": "0 scoped diagnostic records returned.",
+      "pass_no": 2
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Initiating operation",
+      "status": "open",
+      "reason": "A terminal outcome or a verified failure path is still missing.",
+      "refs": [
+        "R001"
+      ]
+    }
+  ],
+  "causal_chain": [],
+  "advisory": null,
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Cause unresolved",
+        "status": "open",
+        "refs": [],
+        "reason": "Attach matching execution records to identify a failed operation or justify a repair."
+      }
+    ],
+    "timeline": []
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": false,
+    "missing": [
+      "A scoped failed attempt is required.",
+      "A verified repair with its supporting evidence is required.",
+      "Every repair citation must resolve to a retrieved record."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "9c45e002dfa931f1d691c115fa2159a39c885ae6e5d13fa1b23f9c532c0f9dee"
+  },
+  "retrieved": [],
+  "missing": [
+    "Attach matching execution records to identify a failed operation or justify a repair.",
+    "Supply the native outcome and matching run, attempt and operation IDs.",
+    "Retrieve one time-valid native outcome for the alerted run and attempt.",
+    "Select one failed terminal for the affected attempt. Check for a successful retry or conflicting outcomes.",
+    "Check the failed operation against the selected run and the available evidence cutoff."
+  ],
+  "source_limits": {
+    "unclocked_records": 0
+  },
+  "monitor_signal": {
+    "name": "Uploaded measurement",
+    "unit": "",
+    "value": 61.0,
+    "minimum": null,
+    "maximum": null,
+    "breach": null
+  },
+  "outcome_policy": {
+    "formal": true,
+    "policy": "native-outcome-2.4.2",
+    "verdict": "insufficient_evidence",
+    "scope_resolved": false,
+    "terminal_conflict": false,
+    "terminal_failure": false,
+    "terminal_success": false,
+    "business_breach": false,
+    "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 15,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": false,
+      "named": false,
+      "one_origin": false,
+      "cited_root": false,
+      "scope_bound": false
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": null,
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 0
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "insufficient_evidence",
+      "scope_resolved": false,
+      "terminal_conflict": false,
+      "terminal_failure": false,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "causal_policy": {
+    "formal": false,
+    "policy": "observed-scoped-causal-receipts-2.4.7",
+    "admitted": [],
+    "cause_roles": [
+      "immediate_mechanism",
+      "reported_cause"
+    ],
+    "context_roles": [
+      "diagnostic_lead",
+      "symptom",
+      "hypothesis",
+      "mitigation",
+      "outcome"
+    ]
+  },
+  "causal_evidence": [],
+  "approval_status": "pending_review",
+  "repair_comparison": null,
+  "local_evidence_view": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 2,
+    "elapsed_ms": 2651.549,
+    "main_calls": 2,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 0,
+    "observed_step_diagnostics": 0,
+    "input_records": 0,
+    "changes_applied": 0,
+    "workflow_ms": 2652
+  },
+  "review": {
+    "revision": "wQYOYibMGDm9dOKj",
+    "applied": false,
+    "decisions": []
+  }
+}

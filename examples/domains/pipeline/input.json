@@ -1,0 +1,66 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Inbound scans did not reach sort planning"
+  },
+  "alert": {
+    "id": "hub-alert-01",
+    "component": "sort-planning",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Inbound scans did not reach sort planning",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-01",
+      "attempt_id": "attempt-b",
+      "operation_id": "compile-sort-list"
+    },
+    "lineage": [
+      {
+        "from": "hub-scan-import",
+        "to": "sort-planning"
+      }
+    ]
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-01",
+          "component": "hub-scan-import",
+          "run_id": "wave-01",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "Airflow worker",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "check-inbound",
+            "operation": "check-inbound",
+            "status": "FAILED",
+            "exception_type": "AirflowTaskTimeout",
+            "detail": "AirflowTaskTimeout: task execution timed out after 600 seconds while fetching hub scans."
+          }
+        },
+        {
+          "id": "sort-blocked",
+          "component": "sort-planning",
+          "run_id": "wave-01",
+          "at": "2026-12-28T10:02:00Z",
+          "observed_at": "2026-12-28T10:02:04Z",
+          "source": "Airflow scheduler",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "compile-sort-list",
+            "operation": "compile-sort-list",
+            "status": "BLOCKED",
+            "blocked_by_operation_id": "check-inbound",
+            "detail": "The scheduler blocked sort planning pending the inbound scan task."
+          }
+        }
+      ]
+    }
+  ]
+}

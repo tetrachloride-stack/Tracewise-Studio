@@ -1,0 +1,704 @@
+{
+  "id": "hub-alert-08",
+  "at": "2026-12-28T10:05:00Z",
+  "target": "handover-loader",
+  "component": "handover-loader",
+  "family": "quality",
+  "domain": "Source data quality",
+  "summary": "Source data quality · handover-loader",
+  "verdict": "incident",
+  "severity": "high",
+  "severity_reason": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+  "confidence": "medium",
+  "cause": "The database rejected a duplicate key under an enforced uniqueness constraint.",
+  "cause_status": "likely",
+  "dependency": {
+    "nodes": [
+      {
+        "id": "handover-loader",
+        "role": "root"
+      }
+    ],
+    "edges": []
+  },
+  "chain": [
+    {
+      "text": "The database rejected a duplicate key under an enforced uniqueness constraint.",
+      "refs": [
+        "X20-1",
+        "R003"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "log-08",
+      "source": "PostgreSQL server error",
+      "at": "2026-12-28T10:01:00Z",
+      "observed_at": "2026-12-28T10:01:05Z",
+      "component": "handover-loader",
+      "kind": "failure",
+      "operation": "append-handover",
+      "detail": "append-handover · FAILED · 23505 · Duplicate key value violates unique constraint handover_event_id_key."
+    },
+    {
+      "id": "H22-h2",
+      "at": "2026-12-28T10:01:05Z",
+      "source": "Hypothesis evidence",
+      "detail": "handover-loader · PostgreSQL server error · operation append-handover · sqlstate 23505 · Duplicate key value violates unique constraint handover_event_id_key."
+    },
+    {
+      "id": "R003",
+      "source": "Execution record",
+      "detail": "handover-loader · failed · status FAILED · operation append-handover · operation id append-handover · attempt id attempt-b · sqlstate 23505 · detail [Catalog conbipnaihafnekn] Duplicate key value violates unique constraint handover_event_id_key. · message Duplicate key value violates unique constraint handover_event_id_key. · onset 2026-12-28T10:01:00Z",
+      "at": "2026-12-28T10:01:05Z"
+    },
+    {
+      "id": "X20-1",
+      "at": "2026-12-28T10:01:05Z",
+      "source": "Initiating evidence",
+      "detail": "handover-loader · PostgreSQL server error · sqlstate 23505 · Duplicate key value violates unique constraint handover_event_id_key. · The database rejected a duplicate key under an enforced uniqueness constraint."
+    },
+    {
+      "id": "I11",
+      "source": "Declared impact and valid dependencies",
+      "at": "2026-12-28T10:05:00Z",
+      "detail": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured."
+    },
+    {
+      "id": "R001",
+      "source": "Observe",
+      "detail": "handover-loader · External signal. Observed signal = None .",
+      "at": "2026-12-28T10:05:00Z"
+    },
+    {
+      "id": "R002",
+      "source": "Lineage",
+      "detail": "No dependencies declared.",
+      "at": "2026-12-28T10:05:00Z"
+    }
+  ],
+  "triggers": [],
+  "warnings": [],
+  "trace": [
+    {
+      "action": "Observe target signal",
+      "reason": "Read the alert and its scoped terminal outcome.",
+      "refs": [
+        "R003"
+      ]
+    },
+    {
+      "action": "Bind initiating observation",
+      "reason": "The database rejected a duplicate key under an enforced uniqueness constraint.",
+      "refs": [
+        "X20-1"
+      ]
+    },
+    {
+      "action": "Stop for human review",
+      "reason": "The investigation has no permission to execute changes.",
+      "refs": [
+        "X20-1",
+        "R003"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Source data quality · handover-loader",
+      "family": "quality",
+      "component": "handover-loader",
+      "status": "supported",
+      "reason": "The selected mechanism is supported by scoped evidence and cleared the decision margin.",
+      "refs": [
+        "X20-1"
+      ]
+    },
+    {
+      "name": "unique constraint violation",
+      "status": "open",
+      "family": "sql",
+      "component": "handover-loader",
+      "refs": [
+        "H22-h2"
+      ],
+      "reason": "Evidence score 4."
+    }
+  ],
+  "citations": [
+    "X20-1",
+    "R003"
+  ],
+  "impact_refs": [
+    "R003"
+  ],
+  "clear_refs": [],
+  "witness_refs": [
+    "X20-1"
+  ],
+  "conflict": false,
+  "missing": [
+    "Check uniqueness, missing fields and downstream aggregates against a known good partition."
+  ],
+  "approval": {
+    "status": "pending_review",
+    "executable": false,
+    "applied": false,
+    "choices": [
+      "Approve",
+      "Reject",
+      "Request more investigation"
+    ],
+    "proposal": "Review the cited initiating operation and verify a successful replay.",
+    "risks": [
+      "A guessed remediation may hide the initiating fault."
+    ],
+    "validation": [
+      "Compare a successful attempt under the same workflow or data contract."
+    ],
+    "rollback": [
+      "Preserve the original source records and deployment."
+    ],
+    "impact": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "change": null
+  },
+  "group": "hub-alert-08",
+  "recovery": {
+    "status": "failed",
+    "active": [
+      "R003"
+    ],
+    "unresolved": [],
+    "matches": [],
+    "comparisons": 0,
+    "formal": true,
+    "lean_version": "4.37.1"
+  },
+  "monitor": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 3,
+    "elapsed_ms": 3135.378,
+    "main_calls": 4,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 1,
+    "observed_step_diagnostics": 0,
+    "input_records": 1,
+    "changes_applied": 0,
+    "workflow_ms": 3136
+  },
+  "gate": {
+    "formal": true,
+    "lean_version": "4.37.1",
+    "review_only": true,
+    "inputs": {
+      "linked": true,
+      "consistent": true,
+      "incident": true,
+      "clear": false,
+      "attributed": true,
+      "witnessed": true,
+      "strong": false,
+      "review": true
+    }
+  },
+  "rounds": 1,
+  "version": "2.4.7",
+  "signal": {
+    "mode": "supplied signal",
+    "leads": []
+  },
+  "planner": [],
+  "contributors": [],
+  "alerts": [
+    "hub-alert-08"
+  ],
+  "related": [],
+  "impact": {
+    "summary": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "affected_count": null,
+    "downstream": [],
+    "sla_status": "unknown",
+    "deadline_minutes": null,
+    "delay_minutes": null,
+    "priority": "high"
+  },
+  "safety": [
+    "Read-only investigation",
+    "History cannot confirm a cause",
+    "Review only. No execution endpoint."
+  ],
+  "preview_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "inputs": {
+      "shown": false,
+      "grounded": false,
+      "confirmed": false,
+      "unique": true,
+      "complete": true,
+      "read_only": true
+    }
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 511,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": true,
+      "named": true,
+      "one_origin": true,
+      "cited_root": true,
+      "scope_bound": true
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": "h1",
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 2
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "withdrawals": [],
+  "release": "2.4.7",
+  "diagnosis_profile": "read-only-investigation",
+  "retrieval19": {
+    "enabled": true,
+    "source_receipt": {
+      "requested": [
+        "failure",
+        "trace",
+        "change",
+        "control",
+        "ci_log"
+      ],
+      "queries": [
+        {
+          "purpose": "failure",
+          "matched": 1,
+          "retrieved": 1
+        },
+        {
+          "purpose": "trace",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "change",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "control",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "ci_log",
+          "matched": 0,
+          "retrieved": 0
+        }
+      ],
+      "records": [
+        {
+          "id": "log-08",
+          "source": "PostgreSQL server error",
+          "component": "handover-loader",
+          "run_id": "wave-08",
+          "line": null,
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "purpose": "failure",
+          "channel": "events",
+          "onset_at": null,
+          "citation": "[Catalog conbipnaihafnekn]",
+          "report_refs": [
+            "R003"
+          ],
+          "cited_in_diagnosis": true
+        }
+      ],
+      "next_query": "trace"
+    },
+    "next_read": null
+  },
+  "run_id": "wave-08",
+  "causal20": {
+    "mechanism": "duplicate_keys",
+    "mode": "pipeline_direct",
+    "boundary": null,
+    "scope": {
+      "attempt_id": "attempt-b",
+      "operation_id": "append-handover",
+      "run_id": "wave-08",
+      "started_at": "2026-12-28T08:05:00Z",
+      "cutoff": "2026-12-28T10:05:00Z"
+    },
+    "witnesses": [
+      {
+        "component": "handover-loader",
+        "at": "2026-12-28T10:01:05Z",
+        "source": "PostgreSQL server error",
+        "detail": "sqlstate 23505 · Duplicate key value violates unique constraint handover_event_id_key. · The database rejected a duplicate key under an enforced uniqueness constraint.",
+        "record_id": "log-08",
+        "line": null,
+        "onset_at": null,
+        "role": "initiating",
+        "ref": "X20-1"
+      }
+    ],
+    "observations": [],
+    "reasons": [],
+    "paths_found": 2,
+    "coverage": "operator-selected captures"
+  },
+  "semantic22": {
+    "selected": "h1",
+    "hypotheses": [
+      {
+        "id": "h1",
+        "mechanism": "duplicate_keys",
+        "family": "quality",
+        "score": 7,
+        "admissible": true,
+        "refs": [
+          "X20-1"
+        ],
+        "native": true,
+        "model_votes": 0
+      },
+      {
+        "id": "h2",
+        "mechanism": "unique_constraint_violation",
+        "family": "sql",
+        "score": 4,
+        "admissible": true,
+        "refs": [
+          "H22-h2"
+        ],
+        "native": false,
+        "model_votes": 0
+      }
+    ]
+  },
+  "investigation23_scope": {
+    "attempt_id": "attempt-b",
+    "operation_id": "append-handover"
+  },
+  "sources23": [
+    {
+      "id": "log-08",
+      "source": "PostgreSQL server error",
+      "at": "2026-12-28T10:01:00Z",
+      "observed_at": "2026-12-28T10:01:05Z",
+      "component": "handover-loader",
+      "kind": "failure",
+      "operation": "append-handover",
+      "detail": "append-handover · FAILED · 23505 · Duplicate key value violates unique constraint handover_event_id_key."
+    }
+  ],
+  "workflow23": {
+    "steps": [
+      {
+        "tool": "read_target_outcome",
+        "question": "Which outcome belongs to the alerted attempt?",
+        "records": [
+          "log-08"
+        ],
+        "result": "1 scoped outcome records returned.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_terminal_diagnostics",
+        "question": "Does the failed operation report a specific error or only a failed state?",
+        "records": [
+          "log-08"
+        ],
+        "result": "1 scoped diagnostic records returned.",
+        "pass_no": 2
+      },
+      {
+        "tool": "read_change_history",
+        "question": "Did a prior change affect the same operation?",
+        "records": [],
+        "result": "0 scoped change records returned.",
+        "pass_no": 2
+      }
+    ],
+    "passes": 2,
+    "cutoff": "2026-12-28T10:05:00Z",
+    "scope": {
+      "attempt_id": "attempt-b",
+      "operation_id": "append-handover"
+    },
+    "target": "handover-loader",
+    "first_failure": "handover-loader",
+    "chain": [
+      "log-08"
+    ],
+    "impact": {
+      "severity": "unassessed",
+      "reason": "No business impact or SLA evidence was supplied.",
+      "first_affected": "handover-loader"
+    },
+    "monitor_signal": null,
+    "diagnosis": "duplicate_keys",
+    "initial_assessment": "incident",
+    "outcome_policy": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "incident",
+      "scope_resolved": true,
+      "terminal_conflict": false,
+      "terminal_failure": true,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    },
+    "source_kind": "native-alert-intake",
+    "causal_policy": {
+      "formal": true,
+      "policy": "observed-scoped-causal-receipts-2.4.7",
+      "admitted": [
+        "log-08"
+      ],
+      "cause_roles": [
+        "immediate_mechanism",
+        "reported_cause"
+      ],
+      "context_roles": [
+        "diagnostic_lead",
+        "symptom",
+        "hypothesis",
+        "mitigation",
+        "outcome"
+      ],
+      "proof_sha256": "ab6efa8f43f0ecde6d8ac764dd7eca516294801b83a595a92d92dce4f7f323a7"
+    },
+    "causal_evidence": [
+      {
+        "id": "log-08",
+        "binding": "failed_terminal",
+        "terminal_id": "log-08",
+        "recorded_at": "2026-12-28T10:01:00Z",
+        "observed_at": "2026-12-28T10:01:05Z",
+        "excerpt": "Duplicate key value violates unique constraint handover_event_id_key.",
+        "spans": [
+          {
+            "text": "Duplicate key value violates unique constraint handover_event_id_key.",
+            "role": "immediate_mechanism"
+          }
+        ]
+      }
+    ],
+    "source_limits": {
+      "unclocked_records": 0
+    },
+    "scope_fingerprint": "891257448730192768fa0e3bd01f89728712a50776861518f7e9647aa6331309"
+  },
+  "remediation": {
+    "kind": "mechanism_guidance",
+    "status": "investigate",
+    "applied": false,
+    "executable": false,
+    "scope": {
+      "run_id": "wave-08",
+      "component": "handover-loader"
+    },
+    "target": {
+      "component": "handover-loader"
+    },
+    "proposal": "Compare source constraints and unique keys with the declared scope. Identify the first nonconforming partition and propose a scoped correction at its source.",
+    "risks": [
+      "Dropping unexpected rows could remove legitimate records."
+    ],
+    "impact": [
+      "No business impact or SLA evidence was supplied."
+    ],
+    "validation": [
+      "Check uniqueness, missing fields and downstream aggregates against a known good partition."
+    ],
+    "rollback": [
+      "Restore the previous versioned partition and its original mapping."
+    ],
+    "refs": [
+      "log-08"
+    ],
+    "verification": {
+      "formal": true,
+      "policy": "tracewise-remediation-2.3",
+      "version": "4.37.1",
+      "proof_sha256": "28baee0acc802980c17382e88ad5c4fceb1dee2dd09df0171ffea5ee775cc6e8"
+    }
+  },
+  "intake24": {
+    "schema": "tracewise.intake.v1",
+    "status": "resolved",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 1,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [],
+    "source_captures": 1,
+    "records_admitted": 1,
+    "read_only": true,
+    "decision_cutoff": "2026-12-28T10:05:00Z"
+  },
+  "upload26": {
+    "format": "json",
+    "records": 2,
+    "admitted": 1,
+    "status": "resolved",
+    "warnings": [],
+    "cutoff": "2026-12-28T10:05:00Z",
+    "component": "handover-loader",
+    "sha256": "aacb2d25aa500ea3b7bad2518e6b5b926cd948544586eeebfd76519f7360b859",
+    "read_only": true
+  },
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Duplicate keys",
+        "status": "supported",
+        "reason": "The database rejected a duplicate key under an enforced uniqueness constraint.",
+        "refs": [
+          "log-08"
+        ]
+      },
+      {
+        "title": "SQL unique constraint violation",
+        "status": "weakened",
+        "reason": "The execution record directly supports “Duplicate keys”. Inspect query revision, plan and input types for the failing transformation.",
+        "refs": [
+          "log-08"
+        ]
+      },
+      {
+        "title": "False alarm",
+        "status": "ruled_out",
+        "reason": "The target recorded a failed or blocked attempt.",
+        "refs": [
+          "log-08"
+        ]
+      }
+    ],
+    "timeline": [
+      {
+        "at": "2026-12-28T10:01:00Z",
+        "title": "Operation failed",
+        "refs": [
+          "log-08"
+        ],
+        "detail": "append-handover · FAILED · 23505 · Duplicate key value violates unique constraint handover_event_id_key."
+      }
+    ]
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": true,
+    "missing": [
+      "A verified repair with its supporting evidence is required."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "24aafa86b5af8e2a3e01cd00b17235bc01d08af8e44c4bc76a8d87f1e8d404f2"
+  },
+  "review": {
+    "revision": "Ejaa77wWOspKK2S9",
+    "applied": false,
+    "decisions": []
+  },
+  "studio_receipt": {
+    "engine": "Local file",
+    "source_reads": [],
+    "upload": {
+      "format": "json",
+      "records": 2,
+      "admitted": 1,
+      "status": "resolved",
+      "warnings": [],
+      "cutoff": "2026-12-28T10:05:00Z",
+      "component": "handover-loader",
+      "preview": [
+        "Duplicate key value violates unique constraint handover_event_id_key."
+      ]
+    },
+    "signal": {
+      "id": "hub-alert-08",
+      "component": "handover-loader",
+      "at": "2026-12-28T10:05:00Z"
+    },
+    "version": "2.6.0",
+    "case_id": "hub-alert-08",
+    "source_unchanged": true,
+    "source_sha256": "aacb2d25aa500ea3b7bad2518e6b5b926cd948544586eeebfd76519f7360b859",
+    "verdict": "incident",
+    "cause": "duplicate_keys",
+    "lean": true,
+    "typed_plan": "mechanism_guidance",
+    "plan_state": "investigate",
+    "changes_applied": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "model_status": "off",
+    "lean_version": "4.37.1",
+    "gate": {
+      "formal": true,
+      "version": "4.37.1",
+      "eligible": false,
+      "authorized": false,
+      "has_claim": false,
+      "advice_supported": false,
+      "citations_bound": true,
+      "missing": [
+        "A verified repair with its supporting evidence is required."
+      ],
+      "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+      "package_sha256": "24aafa86b5af8e2a3e01cd00b17235bc01d08af8e44c4bc76a8d87f1e8d404f2"
+    },
+    "cpu_only": true
+  }
+}

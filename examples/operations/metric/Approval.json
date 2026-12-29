@@ -1,0 +1,598 @@
+{
+  "id": "metric-dfjmhkcnolcbnf",
+  "at": "2026-12-29T08:11:00Z",
+  "target": "metric-series",
+  "component": "Unresolved",
+  "family": "unknown",
+  "domain": "Origin unresolved",
+  "summary": "Execution outcome unconfirmed",
+  "verdict": "insufficient_evidence",
+  "severity": "unknown",
+  "severity_reason": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+  "confidence": "low",
+  "cause": "The alert is a signal. A unique, time-valid execution outcome is still missing.",
+  "cause_status": "unresolved",
+  "dependency": {
+    "nodes": [
+      {
+        "id": "metric-series",
+        "role": "target"
+      }
+    ],
+    "edges": []
+  },
+  "chain": [
+    {
+      "text": "The alert is a signal. A unique, time-valid execution outcome is still missing.",
+      "refs": [
+        "R001"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "I11",
+      "source": "Declared impact and valid dependencies",
+      "at": "2026-12-29T08:11:00Z",
+      "detail": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured."
+    },
+    {
+      "id": "R001",
+      "source": "Observe",
+      "detail": "metric-series · External signal. Observed signal = None .",
+      "at": "2026-12-29T08:11:00Z"
+    },
+    {
+      "id": "R002",
+      "source": "Lineage",
+      "detail": "No dependencies declared.",
+      "at": "2026-12-29T08:11:00Z"
+    }
+  ],
+  "triggers": [],
+  "warnings": [],
+  "trace": [
+    {
+      "action": "Observe target signal",
+      "reason": "Read the alert and its scoped terminal outcome.",
+      "refs": [
+        "R001"
+      ]
+    },
+    {
+      "action": "Request scoped evidence",
+      "reason": "Select one failed terminal for the affected attempt. Check for a successful retry or conflicting outcomes.",
+      "refs": [
+        "R001"
+      ]
+    },
+    {
+      "action": "Stop for human review",
+      "reason": "The investigation has no permission to execute changes.",
+      "refs": [
+        "R001"
+      ]
+    }
+  ],
+  "hypotheses": [
+    {
+      "name": "Initiating operation",
+      "status": "open",
+      "reason": "A terminal outcome or a verified failure path is still missing.",
+      "refs": [
+        "R001"
+      ]
+    }
+  ],
+  "citations": [
+    "R001"
+  ],
+  "impact_refs": [],
+  "clear_refs": [],
+  "witness_refs": [],
+  "conflict": false,
+  "missing": [
+    "Attach matching execution records to identify a failed operation or justify a repair.",
+    "Supply the native outcome and matching run, attempt and operation IDs.",
+    "Retrieve one time-valid native outcome for the alerted run and attempt.",
+    "Select one failed terminal for the affected attempt. Check for a successful retry or conflicting outcomes.",
+    "Check the failed operation against the selected run and the available evidence cutoff."
+  ],
+  "approval": {
+    "status": "pending_review",
+    "executable": false,
+    "applied": false,
+    "choices": [
+      "Approve",
+      "Reject",
+      "Request more investigation"
+    ],
+    "proposal": "Hold changes and collect the missing operation evidence.",
+    "risks": [
+      "A guessed remediation may hide the initiating fault."
+    ],
+    "validation": [
+      "Compare a successful attempt under the same workflow or data contract."
+    ],
+    "rollback": [
+      "Preserve the original source records and deployment."
+    ],
+    "impact": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "change": null
+  },
+  "group": "metric-dfjmhkcnolcbnf",
+  "recovery": {
+    "status": "unobserved",
+    "active": [],
+    "unresolved": [],
+    "matches": [],
+    "comparisons": 0,
+    "formal": true,
+    "lean_version": "4.37.1"
+  },
+  "monitor": null,
+  "usage": {
+    "model": "off",
+    "tokens": 0,
+    "external_services": [],
+    "tool_calls": 2,
+    "elapsed_ms": 2651.549,
+    "main_calls": 2,
+    "withdrawal_calls": 0,
+    "qwen_calls": 0,
+    "prompt_tokens": 0,
+    "completion_tokens": 0,
+    "next_read_tokens": 0,
+    "next_read_calls": 0,
+    "source_path_records": 0,
+    "observed_step_diagnostics": 0,
+    "input_records": 0,
+    "changes_applied": 0,
+    "workflow_ms": 2652
+  },
+  "gate": {
+    "formal": true,
+    "lean_version": "4.37.1",
+    "review_only": true,
+    "inputs": {
+      "linked": true,
+      "consistent": false,
+      "incident": false,
+      "clear": false,
+      "attributed": false,
+      "witnessed": false,
+      "strong": false,
+      "review": true
+    }
+  },
+  "rounds": 1,
+  "version": "2.4.7",
+  "signal": {
+    "mode": "supplied signal",
+    "leads": []
+  },
+  "planner": [],
+  "contributors": [],
+  "alerts": [
+    "metric-dfjmhkcnolcbnf"
+  ],
+  "related": [],
+  "impact": {
+    "summary": "SLA unknown. Affected volume is unknown. Potential downstream consumers: 0. Financial loss is unmeasured.",
+    "affected_count": null,
+    "downstream": [],
+    "sla_status": "unknown",
+    "deadline_minutes": null,
+    "delay_minutes": null,
+    "priority": "unknown"
+  },
+  "safety": [
+    "Read-only investigation",
+    "History cannot confirm a cause",
+    "Review only. No execution endpoint."
+  ],
+  "preview_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "inputs": {
+      "shown": false,
+      "grounded": false,
+      "confirmed": false,
+      "unique": true,
+      "complete": false,
+      "read_only": true
+    }
+  },
+  "evidence_verification": {
+    "formal": true,
+    "version": "4.37.1",
+    "policy": "source-path-v2.1",
+    "row": 15,
+    "checked_rows": 512,
+    "proof_sha256": "49e9a7a82269cdf1620a983e2bb09b318efba65c535921688cce7b8c8a4c113b",
+    "inputs": {
+      "closed": true,
+      "as_of": true,
+      "read_only": true,
+      "advisory": true,
+      "incident": false,
+      "named": false,
+      "one_origin": false,
+      "cited_root": false,
+      "scope_bound": false
+    },
+    "ranking": {
+      "formal": true,
+      "version": "4.37.1",
+      "policy": "semantic-ranking-v2.2",
+      "selected": null,
+      "min_score": 6,
+      "margin": 2,
+      "proof_sha256": "dcdf7d17a8292ab65874aff0a6b48eddc0d3e1f053ec2d2331a0f9cf4d978903",
+      "hypotheses_checked": 0
+    },
+    "native_outcome": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "insufficient_evidence",
+      "scope_resolved": false,
+      "terminal_conflict": false,
+      "terminal_failure": false,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    }
+  },
+  "withdrawals": [],
+  "release": "2.4.7",
+  "diagnosis_profile": "read-only-investigation",
+  "retrieval19": {
+    "enabled": true,
+    "source_receipt": {
+      "requested": [
+        "failure",
+        "trace",
+        "change",
+        "control",
+        "ci_log"
+      ],
+      "queries": [
+        {
+          "purpose": "failure",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "trace",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "change",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "control",
+          "matched": 0,
+          "retrieved": 0
+        },
+        {
+          "purpose": "ci_log",
+          "matched": 0,
+          "retrieved": 0
+        }
+      ],
+      "records": [],
+      "next_query": "failure"
+    },
+    "next_read": null
+  },
+  "run_id": "unbound-04922f1b91ae2f879c96",
+  "causal20": {
+    "mechanism": null,
+    "mode": null,
+    "boundary": null,
+    "scope": null,
+    "witnesses": [],
+    "observations": [],
+    "reasons": [
+      "Select one failed terminal for the affected attempt. Check for a successful retry or conflicting outcomes."
+    ],
+    "paths_found": 0,
+    "coverage": "operator-selected captures"
+  },
+  "semantic22": {
+    "selected": null,
+    "hypotheses": []
+  },
+  "investigation23_scope": {},
+  "sources23": [],
+  "workflow23": {
+    "steps": [
+      {
+        "tool": "read_target_outcome",
+        "question": "Which outcome belongs to the alerted attempt?",
+        "records": [],
+        "result": "0 scoped outcome records returned.",
+        "pass_no": 1
+      },
+      {
+        "tool": "read_terminal_diagnostics",
+        "question": "Does the failed operation report a specific error or only a failed state?",
+        "records": [],
+        "result": "0 scoped diagnostic records returned.",
+        "pass_no": 2
+      }
+    ],
+    "passes": 2,
+    "cutoff": "2026-12-29T08:11:00Z",
+    "scope": {},
+    "target": "metric-series",
+    "first_failure": null,
+    "chain": [],
+    "impact": {
+      "severity": "unassessed",
+      "reason": "No business impact or SLA evidence was supplied.",
+      "first_affected": "metric-series"
+    },
+    "monitor_signal": {
+      "name": "Uploaded measurement",
+      "unit": "",
+      "value": 61.0,
+      "minimum": null,
+      "maximum": null,
+      "breach": null
+    },
+    "diagnosis": null,
+    "initial_assessment": "insufficient_evidence",
+    "outcome_policy": {
+      "formal": true,
+      "policy": "native-outcome-2.4.2",
+      "verdict": "insufficient_evidence",
+      "scope_resolved": false,
+      "terminal_conflict": false,
+      "terminal_failure": false,
+      "terminal_success": false,
+      "business_breach": false,
+      "proof_sha256": "f4aed84e90b48dbdcfc71bf35117eaea38b3327540a11949574b978bc3f37c96"
+    },
+    "source_kind": "native-alert-intake",
+    "causal_policy": {
+      "formal": false,
+      "policy": "observed-scoped-causal-receipts-2.4.7",
+      "admitted": [],
+      "cause_roles": [
+        "immediate_mechanism",
+        "reported_cause"
+      ],
+      "context_roles": [
+        "diagnostic_lead",
+        "symptom",
+        "hypothesis",
+        "mitigation",
+        "outcome"
+      ]
+    },
+    "causal_evidence": [],
+    "source_limits": {
+      "unclocked_records": 0
+    },
+    "scope_fingerprint": "cc5d12d2ab76a2ee17217076b73ab98f6e47b6fa287c815944dea08f10e712d7"
+  },
+  "remediation": {
+    "kind": "missing_evidence",
+    "status": "investigate",
+    "applied": false,
+    "executable": false,
+    "scope": {
+      "run_id": "unbound-04922f1b91ae2f879c96",
+      "component": "Unresolved"
+    },
+    "target": {},
+    "proposal": "Retrieve the recorded failed operation, its attempt identifier, and the terminal diagnostic before proposing a change.",
+    "risks": [
+      "An unverified change could hide the fault."
+    ],
+    "impact": [],
+    "validation": [
+      "Check the failed operation against the selected run and the available evidence cutoff."
+    ],
+    "rollback": [
+      "Preserve the current configuration."
+    ],
+    "refs": [],
+    "verification": {
+      "formal": true,
+      "policy": "tracewise-remediation-2.3",
+      "version": "4.37.1",
+      "proof_sha256": "28baee0acc802980c17382e88ad5c4fceb1dee2dd09df0171ffea5ee775cc6e8"
+    }
+  },
+  "intake24": {
+    "schema": "tracewise.intake.v1",
+    "status": "incomplete",
+    "provider": "export",
+    "excluded": {
+      "missing_observation_time": 0,
+      "after_cutoff": 0,
+      "outside_attempt_window": 0,
+      "foreign_scope": 0,
+      "duplicate": 0,
+      "unbound_terminal": 0
+    },
+    "evidence_requests": [
+      "Supply the native outcome and matching run, attempt and operation IDs."
+    ],
+    "source_captures": 0,
+    "records_admitted": 0,
+    "read_only": true,
+    "decision_cutoff": "2026-12-29T08:11:00Z"
+  },
+  "upload26": {
+    "format": "csv",
+    "records": 12,
+    "admitted": 0,
+    "status": "incomplete",
+    "component": "metric-series",
+    "cutoff": "2026-12-29T08:11:00Z",
+    "warnings": [
+      "Attach matching execution records to identify a failed operation or justify a repair."
+    ],
+    "metric": {
+      "name": "Uploaded measurement",
+      "unit": "",
+      "value": 61.0,
+      "sample_size": 11,
+      "baseline": 21.0,
+      "lower": 15.8109,
+      "upper": 26.1891,
+      "flagged": true,
+      "minimum": null,
+      "maximum": null,
+      "breach": null,
+      "values": [
+        21.0,
+        23.0,
+        19.0,
+        20.0,
+        22.0,
+        20.0,
+        19.0,
+        21.0,
+        23.0,
+        24.0,
+        21.0,
+        61.0
+      ],
+      "start": "2026-12-29T08:00:00Z",
+      "end": "2026-12-29T08:11:00Z"
+    },
+    "sha256": "50eb1f322d981e076f495d871eb50761e549e8fb661c8d9b8587f8d9f1de3075",
+    "read_only": true
+  },
+  "studio_version": "2.6.0",
+  "investigation25": {
+    "hypotheses": [
+      {
+        "title": "Cause unresolved",
+        "status": "open",
+        "refs": [],
+        "reason": "Attach matching execution records to identify a failed operation or justify a repair."
+      }
+    ],
+    "timeline": []
+  },
+  "dory_review": {
+    "status": "skipped",
+    "reason": "Evidence-only mode was selected at launch."
+  },
+  "studio_gate": {
+    "formal": true,
+    "version": "4.37.1",
+    "eligible": false,
+    "authorized": false,
+    "has_claim": false,
+    "advice_supported": false,
+    "citations_bound": false,
+    "missing": [
+      "A scoped failed attempt is required.",
+      "A verified repair with its supporting evidence is required.",
+      "Every repair citation must resolve to a retrieved record."
+    ],
+    "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+    "package_sha256": "9c45e002dfa931f1d691c115fa2159a39c885ae6e5d13fa1b23f9c532c0f9dee"
+  },
+  "review": {
+    "revision": "wQYOYibMGDm9dOKj",
+    "applied": false,
+    "decisions": []
+  },
+  "studio_receipt": {
+    "engine": "Local file",
+    "source_reads": [],
+    "upload": {
+      "format": "csv",
+      "records": 12,
+      "admitted": 0,
+      "status": "incomplete",
+      "component": "metric-series",
+      "cutoff": "2026-12-29T08:11:00Z",
+      "warnings": [
+        "Attach matching execution records to identify a failed operation or justify a repair."
+      ],
+      "metric": {
+        "name": "Uploaded measurement",
+        "unit": "",
+        "value": 61.0,
+        "sample_size": 11,
+        "baseline": 21.0,
+        "lower": 15.8109,
+        "upper": 26.1891,
+        "flagged": true,
+        "minimum": null,
+        "maximum": null,
+        "breach": null,
+        "values": [
+          21.0,
+          23.0,
+          19.0,
+          20.0,
+          22.0,
+          20.0,
+          19.0,
+          21.0,
+          23.0,
+          24.0,
+          21.0,
+          61.0
+        ],
+        "start": "2026-12-29T08:00:00Z",
+        "end": "2026-12-29T08:11:00Z"
+      },
+      "preview": [
+        "2026-12-29T08:07:00Z   21",
+        "2026-12-29T08:08:00Z   23",
+        "2026-12-29T08:09:00Z   24",
+        "2026-12-29T08:10:00Z   21",
+        "2026-12-29T08:11:00Z   61"
+      ]
+    },
+    "signal": {
+      "id": "metric-dfjmhkcnolcbnf",
+      "component": "metric-series",
+      "at": "2026-12-29T08:11:00Z"
+    },
+    "version": "2.6.0",
+    "case_id": "metric-dfjmhkcnolcbnf",
+    "source_unchanged": true,
+    "source_sha256": "50eb1f322d981e076f495d871eb50761e549e8fb661c8d9b8587f8d9f1de3075",
+    "verdict": "insufficient_evidence",
+    "cause": null,
+    "lean": true,
+    "typed_plan": "missing_evidence",
+    "plan_state": "investigate",
+    "changes_applied": 0,
+    "model_calls": 0,
+    "cloud_calls": 0,
+    "model_status": "off",
+    "lean_version": "4.37.1",
+    "gate": {
+      "formal": true,
+      "version": "4.37.1",
+      "eligible": false,
+      "authorized": false,
+      "has_claim": false,
+      "advice_supported": false,
+      "citations_bound": false,
+      "missing": [
+        "A scoped failed attempt is required.",
+        "A verified repair with its supporting evidence is required.",
+        "Every repair citation must resolve to a retrieved record."
+      ],
+      "proof_sha256": "877249e66518e6242e074050f89f717a29cb29f4704bf90aa0fb329f1ae7b56d",
+      "package_sha256": "9c45e002dfa931f1d691c115fa2159a39c885ae6e5d13fa1b23f9c532c0f9dee"
+    },
+    "cpu_only": true
+  }
+}

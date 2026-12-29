@@ -87,7 +87,7 @@
         "tokens": 276,
         "external_services": [],
         "tool_calls": 3,
-        "elapsed_ms": 13440.542,
+        "elapsed_ms": 13611.489,
         "main_calls": 4,
         "withdrawal_calls": 0,
         "qwen_calls": 0,
@@ -116,9 +116,9 @@
         "server_sha256": "d0a3a2821988dcd83f4fb94bf5464ddafc6b3f7a88d1dc285435bc10c12d590d",
         "server_provenance": "operator_supplied_cpu_build",
         "context_tokens": 1536,
-        "workflow_ms": 62757
+        "workflow_ms": 83257
       },
-      "elapsed_ms": 64667,
+      "elapsed_ms": 84087,
       "lean": "4.37.1"
     },
     {
@@ -131,7 +131,7 @@
         "tokens": 0,
         "external_services": [],
         "tool_calls": 2,
-        "elapsed_ms": 1626.109,
+        "elapsed_ms": 2544.992,
         "main_calls": 2,
         "withdrawal_calls": 0,
         "qwen_calls": 0,
@@ -160,9 +160,9 @@
         "server_sha256": "d0a3a2821988dcd83f4fb94bf5464ddafc6b3f7a88d1dc285435bc10c12d590d",
         "server_provenance": "operator_supplied_cpu_build",
         "context_tokens": 1536,
-        "workflow_ms": 1628
+        "workflow_ms": 2546
       },
-      "elapsed_ms": 2525,
+      "elapsed_ms": 4419,
       "lean": "4.37.1"
     },
     {
@@ -175,7 +175,7 @@
         "tokens": 0,
         "external_services": [],
         "tool_calls": 2,
-        "elapsed_ms": 1680.444,
+        "elapsed_ms": 2167.536,
         "main_calls": 2,
         "withdrawal_calls": 0,
         "qwen_calls": 0,
@@ -204,9 +204,9 @@
         "server_sha256": "d0a3a2821988dcd83f4fb94bf5464ddafc6b3f7a88d1dc285435bc10c12d590d",
         "server_provenance": "operator_supplied_cpu_build",
         "context_tokens": 1536,
-        "workflow_ms": 1683
+        "workflow_ms": 2168
       },
-      "elapsed_ms": 2422,
+      "elapsed_ms": 3274,
       "lean": "4.37.1"
     }
   ],

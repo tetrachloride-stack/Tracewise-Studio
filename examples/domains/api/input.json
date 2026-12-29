@@ -1,0 +1,60 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Transit estimate refresh failed"
+  },
+  "alert": {
+    "id": "hub-alert-07",
+    "component": "route-enrichment",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Transit estimate refresh failed",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-07",
+      "attempt_id": "attempt-b",
+      "operation_id": "estimate-transit"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "prior-call",
+          "component": "route-enrichment",
+          "run_id": "wave-07",
+          "at": "2026-12-28T09:55:00Z",
+          "observed_at": "2026-12-28T09:55:01Z",
+          "source": "Transit provider response",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-a",
+            "operation_id": "estimate-transit",
+            "operation": "estimate-transit",
+            "status": "FAILED",
+            "http_status": 503,
+            "detail": "HTTP 503 Service Unavailable."
+          }
+        },
+        {
+          "id": "log-07",
+          "component": "route-enrichment",
+          "run_id": "wave-07",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "Transit provider response",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "estimate-transit",
+            "operation": "estimate-transit",
+            "status": "FAILED",
+            "http_status": 429,
+            "detail": "HTTP 429 Too Many Requests. Retry-After header is 60 seconds."
+          }
+        }
+      ]
+    }
+  ]
+}

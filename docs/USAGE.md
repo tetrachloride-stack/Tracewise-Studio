@@ -1,35 +1,48 @@
-# Model, tools and external services
+# Usage declaration
 
-This declaration covers the **recorded NYC taxi investigation** in Studio 2.6.0, engine 2.4.7. Every new report records its own usage. See the `usage`, `dory_review` and `studio_receipt` objects in [Approval.json](../examples/nyc/Approval.json) and the [browser capture](../examples/nyc/browser.json).
+**Scope.** This declaration covers the [17 review snapshots](../examples/README.md) shipped with Tracewise Studio 2.6.0, engine 2.4.7. The warehouse alert was investigated twice with different evidence. Each revision is counted once. The totals exclude development, tests, demo production and setup. Replaying a case generates a new usage record.
 
-## What ran
+## Measured investigation totals
 
-| Item | Recorded value |
+| Included runs | Snapshots | Tool calls | Inferences | Input tokens | Output tokens | Total tokens |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| [Warehouse denial](../examples/operations/warehouse/Approval.json) | 1 | 4 | 1 | 469 | 15 | 484 |
+| [After policy withdrawal](../examples/operations/withdrawn/Approval.json) | 1 | 4 | 1 | 414 | 15 | 429 |
+| [Other operating scenarios](../examples/operations/README.md) | 5 | 14 | 0 | 0 | 0 | 0 |
+| [Nine synthetic logistics inputs](../examples/domains/README.md) | 9 | 28 | 0 | 0 | 0 | 0 |
+| [Public-data Spark replay](../examples/nyc/Approval.json) | 1 | 3 | 1 | 423 | 22 | 445 |
+| **Total** | **17** | **53** | **3** | **1,306** | **52** | **1,358** |
+
+- **Tools** counts `usage.tool_calls` for each report. A tool may retrieve multiple records or revisit a record. `main_calls` is an internal counter and is not added again. The three Dory inferences also generated three token-count requests, for six local model HTTP requests.
+- **External investigation services** were zero. No cloud API or hosted inference service was contacted during these investigations. There were no GPU layers, Qwen calls or applied changes.
+- **Accounting check.** Run `python validation/verify_release.py` from the root to recompute the totals from the saved JSON and compare the corresponding traces. The [validation suite](../validation/studio26/RESULTS.md) has its own separate browser measurements.
+
+## Model and configuration
+
+| Setting | Value for the three model-assisted snapshots |
 | --- | --- |
-| Investigation input | Three admitted records from one local upload. Two Parquet headers and the native Spark error. |
-| Model | NVIDIA Nemotron Labs Dory 2.0 4B, Q4_K_M GGUF, two latent loops |
-| Server | CPU-only Dory fork of llama.cpp, two inference threads, 1,536 context tokens, zero GPU layers |
-| Review request | `studio-review-1`, seed 7, temperature 0, maximum 36 generated tokens, constrained JSON, thinking disabled |
-| Model usage | 423 input + 22 output = **445 tokens** across **one inference** |
-| Requests | **Two** local model requests, one for token counting and one for inference |
-| Engine counters | **Three** tool calls. The separate `main_calls` counter reports six internal calls. No Qwen, next-read or withdrawal calls during this run. |
-| External services during investigation | **None**. No remote inference, cloud API calls or changes applied. |
-| Checker | Native Lean 4.37.1. The proof source and package fingerprints are recorded in `studio_gate`. |
-| Timing | 88.481 s in model review. The browser measured approximately 102.2 s for the investigation. The video shortens the wait. |
+| Model | NVIDIA Nemotron Labs Dory 2.0 4B, Q4_K_M GGUF from `ai-laboratories/Dory2.0-4B-GGUF` |
+| Model revision | `9986f32e06d8a681d2ae16dd700e5a9b1ed42bf7` |
+| Inference server | `shan18/llama.cpp` at `c7a2009584dce855eb7dece379010e89f1ceb521` |
+| Runtime | CPU only, two inference threads, two latent loops, 1,536 context tokens, zero GPU layers |
+| Review | `studio-review-1`, seed 7, temperature 0, maximum 36 generated tokens, constrained JSON, thinking disabled |
+| Formal checker | Native Lean 4.37.1. Each report records its policy source digest and package digest in `studio_gate`. |
+| Environment | Python 3.12 on Linux x86-64. See [runtime pins and hashes](../DORY_SETUP.md) and [dependencies](../requirements.txt). |
 
-These counters cover the main investigation. The Spark reproduction, data-quality dry run, evidence withdrawal test, application startup and video production are separate operations. The earlier hosted preview does not perform native Lean checks or run Dory.
+The [review prompt and output schema](../tracewise/dory_review25.py) show Dory candidate names and chronologically ordered evidence. They hide the engine’s scores, ranking and selected answer. The system instruction treats record contents as untrusted data, requires direct citation, and directs the model to return `NONE` for both IDs when evidence is ambiguous or insufficient. The host checks the returned IDs against the offered alternatives and actual records. A separate [provisional evidence selector](../tracewise/dory_evidence.py) is available for unresolved cases. It did not generate any of the three measured selections.
 
-## What the model received
+| Run | Dory selection | Cited record | Model time |
+| --- | --- | --- | ---: |
+| [Warehouse trace](../examples/operations/warehouse/Trace.json) | H1 / R3 | `eta-policy-change` | 86.441 s |
+| [Withdrawn trace](../examples/operations/withdrawn/Trace.json) | H1 / R2 | `eta-policy-change` | 64.306 s |
+| [Spark trace](../examples/nyc/Trace.json) | H3 / R3 | `spark-failure` | 88.481 s |
 
-[The review prompt and schema](../tracewise/dory_review25.py) give the model candidate names and a time-ordered set of admitted records. They omit the engine's scores, ordering and answer. The system instruction directs the model to treat all record text as untrusted, cite direct support, and return `NONE` when evidence is insufficient or ambiguous. The output contains two IDs. The host checks those IDs and the citation before review.
+The R labels are local to each request. Removing the prior policy renumbered the same binding change from R3 to R2. Its source ID stayed the same. See `dory_review.prompt_sha256` for the exact prompt fingerprints and `usage` for the executable and model digests. CPU latency varies. The Spark recording condenses the wait.
 
-In the replay, `H3` selected the schema mismatch and `R3` identified `spark-failure`. The prompt SHA-256 was `b75249dc473d7efdc8a443f73eceecc6d058a52cea8e6f0d92cf67dc006e64e7`. The [separate provisional selector](../tracewise/dory_evidence.py) can assist unresolved cases. It did not generate this decision.
+## Data and services outside the investigator
 
-See [runtime pins](../DORY_SETUP.md) for model and server revisions. The [recorded health check](../examples/nyc/health.json) confirms the app, checker and CPU mode. For a new run, open **Run details** and export the JSON to inspect exact usage. A model skip, an abstention and an accepted citation are distinct outcomes.
-
-## Data, build and recording
-
-- The installer retrieves dependencies from Python package infrastructure, GitHub and Hugging Face. These setup downloads are separate from investigation traffic.
-- The example uses January and February 2023 NYC TLC yellow taxi Parquet files. [The replay notes](../examples/nyc/README.md) explain the external dataset, published failure, local reader, evidence adapter and dry run. No credentials for a production platform were used.
-- The recording uses local Chromium, automated review clicks and synthetic narration. A person must review any real proposal. No action executor is included in the Studio approval flow.
-- The source includes earlier research modules and versioned filenames. Use the Studio health response for the app version and the JSON `release` field for the engine version. The legacy package marker is retained for reproducibility.
+- First installation retrieves software and model files from Python package infrastructure, GitHub and Hugging Face. These transfers happen during setup.
+- The warehouse and nine domain cases use synthetic records. The controlled HTTP and SQLite exercises use disposable producers. Their fixture requests and inserts are separate from Tracewise’s tool calls. The investigator never edits the source under review.
+- The Spark example uses public January and February 2023 NYC TLC data. [The replay notes](../examples/nyc/README.md) describe the local reader, structured evidence adapter and independent dry run. No FedEx or production GCP data was used.
+- Chromium automation exercised the UI. Recorded decisions were scripted for demonstration. Synthetic narration used Kokoro v1.0. See [third-party notices](../NOTICES.md) for sources and attribution.
+- The older hosted preview runs preset scenarios. The measured Dory and Lean work here used the local Studio release. For any new case, inspect **Run details** and export its JSON before making a usage claim.

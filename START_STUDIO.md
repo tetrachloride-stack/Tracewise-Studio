@@ -4,7 +4,7 @@ The local Studio uses Dory 2.0 4B on CPU and native Lean 4.37.1. It listens on t
 
 ## First start
 
-Unzip the archive to a writable local folder. Open a terminal in the folder containing `start_local.py`. Use 64-bit Python 3.12 on x86-64 Windows or Linux. A first build requires Git, CMake and a C++ compiler.
+Clone this private repository or unzip the source archive to a writable local folder. Open a terminal in the folder containing `start_local.py`. Use 64-bit Python 3.12 on x86-64 Windows or Linux. A first build requires Git, CMake and a C++ compiler.
 
 - On Windows, install Visual Studio 2022 Build Tools with **Desktop development with C++** and the Windows SDK. Use the x64 Native Tools Command Prompt and a short folder such as `C:\Tracewise`. If needed, replace `python` with `py -3.12`.
 - On Linux, install the Python venv package, a recent GCC or Clang toolchain, Make or Ninja, tar and zstd.
@@ -37,6 +37,22 @@ For the full approval flow, try [the example incident](upload_examples/incident.
 4. Run **Healthy control**. Confirm that the healthy row clears the alert without a repair.
 
 Dory reviews evidence. Lean verifies the approval conditions. The reviewer decides. Check the per-run model and token counters to distinguish active inference from cases where the model was skipped.
+
+## Check all review packages
+
+The following command verifies the recorded evidence, usage totals and links without downloading anything.
+
+~~~sh
+python validation/verify_release.py
+~~~
+
+For native checks after installation, activate the project environment and use the installed Lean executable. If you provided a custom Lean executable, set `TRACEWISE_LEAN` to that path instead. On Linux, the following command selects the installed runtime.
+
+~~~sh
+.env15/bin/python -B validation/verify_release.py --lean
+~~~
+
+On Windows use `.env15\Scripts\python.exe -B validation/verify_release.py --lean`. The native checks replay the nine domain examples and check the other records without starting Dory.
 
 ## Reuse local dependencies
 

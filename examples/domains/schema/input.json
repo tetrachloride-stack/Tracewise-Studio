@@ -1,0 +1,58 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Arrival projection failed to refresh"
+  },
+  "alert": {
+    "id": "hub-alert-02",
+    "component": "linehaul-arrivals",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Arrival projection failed to refresh",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-02",
+      "attempt_id": "attempt-b",
+      "operation_id": "write-arrivals"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-02",
+          "component": "linehaul-arrivals",
+          "run_id": "wave-02",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "Arrival state materializer",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "write-arrivals",
+            "operation": "write-arrivals",
+            "status": "FAILED",
+            "error_code": "SCHEMA_MISMATCH",
+            "field": "arrival_time",
+            "expected_type": "TIMESTAMP",
+            "actual_type": "STRING",
+            "detail": "The contract requires TIMESTAMP for arrival_time. The producer supplied STRING."
+          },
+          "review": {
+            "kind": "schema_mismatch",
+            "fields": {
+              "dataset": "linehaul.arrivals",
+              "column": "arrival_time",
+              "expected_type": "TIMESTAMP",
+              "actual_type": "STRING",
+              "repo": "linehaul/arrival-processor",
+              "path": "models/arrivals.sql",
+              "contract_revision": "arrivals-v4"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

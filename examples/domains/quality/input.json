@@ -1,0 +1,60 @@
+{
+  "schema": "tracewise.intake.v1",
+  "meta": {
+    "kind": "synthetic",
+    "title": "Handover import rejected"
+  },
+  "alert": {
+    "id": "hub-alert-08",
+    "component": "handover-loader",
+    "at": "2026-12-28T10:05:00Z",
+    "title": "Handover import rejected",
+    "target": {
+      "provider": "export",
+      "run_id": "wave-08",
+      "attempt_id": "attempt-b",
+      "operation_id": "append-handover"
+    }
+  },
+  "sources": [
+    {
+      "kind": "records",
+      "records": [
+        {
+          "id": "log-08",
+          "component": "handover-loader",
+          "run_id": "wave-08",
+          "at": "2026-12-28T10:01:00Z",
+          "observed_at": "2026-12-28T10:01:05Z",
+          "source": "PostgreSQL server error",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "append-handover",
+            "operation": "append-handover",
+            "status": "FAILED",
+            "sqlstate": "23505",
+            "detail": "Duplicate key value violates unique constraint handover_event_id_key."
+          }
+        },
+        {
+          "id": "late-write",
+          "component": "handover-loader",
+          "run_id": "wave-08",
+          "at": "2026-12-28T10:02:00Z",
+          "observed_at": "2026-12-28T10:09:01Z",
+          "source": "PostgreSQL server error",
+          "purpose": "failure",
+          "event": {
+            "attempt_id": "attempt-b",
+            "operation_id": "recheck-handover",
+            "operation": "recheck-handover",
+            "status": "FAILED",
+            "sqlstate": "23502",
+            "detail": "Null value in column trailer violates a not-null constraint."
+          }
+        }
+      ]
+    }
+  ]
+}

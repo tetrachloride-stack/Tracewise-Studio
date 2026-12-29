@@ -1,8 +1,8 @@
 """Render the four-page Tracewise design brief with ReportLab and Studio's Inter fonts.
 
 Run python docs/render_design.py from a repository containing studio/fonts.
-Pass --fonts PATH for a different Inter font directory. The document reports a
-frozen demonstration. New benchmark runs do not silently change its numbers.
+Pass --fonts PATH for a different Inter font directory. The document reports
+recorded investigations. New benchmark runs do not silently change its numbers.
 """
 import argparse
 from pathlib import Path
@@ -30,7 +30,7 @@ white = "#FFFFFF"
 pdf = canvas.Canvas(str(args.out), pagesize=A4, pageCompression=1, invariant=1)
 pdf.setTitle("Tracewise Studio 2.6 | Incident intelligence and approval design")
 pdf.setAuthor("Tracewise")
-pdf.setSubject("Architecture, evidence matching, human review policy and a reproducible Spark failure")
+pdf.setSubject("Architecture, evidence matching, human review policy and operational replays")
 pdf.setCreator("Tracewise design generator")
 def fill(color): pdf.setFillColor(colors.HexColor(color))
 def stroke(color): pdf.setStrokeColor(colors.HexColor(color))
@@ -111,7 +111,7 @@ def gridrow(y,cols,labels,colors_,bolds,size=10):
         text(x,y,txt,size,clr,bo,cap=(cols[j+1] if j+1<len(cols) else R)-x-6)
 def page1():
     header(1,"System overview","From one alert to a reviewable plan",
-        "Tracewise investigates an alert, identifies the affected operation and gives an engineer a proposed repair with its evidence. Only the engineer can approve a specific revision.")
+        "Tracewise investigates abnormal signals across data pipelines, warehouse jobs, APIs and application code. It shows engineers what failed, where to look and whether the evidence supports a repair.")
     box(L,177,B,282,pale,14)
     k(L+17,200,"Investigation flow")
     text(R-17,200,"Local browser and Python service",9,sub,False,"right")
@@ -140,14 +140,14 @@ def page1():
     triangle(x,325,'down')
     text(L+17,444,"Weak evidence keeps approval locked. A confirmed healthy run can clear the alert.",9.3,ink,True,cap=B-34)
     h(L,492,"What each component controls")
-    topic(520,"Browser and intake","The browser sends one UTF-8 file to a loopback server. The server validates up to 1 MiB and 256 records, then binds the upload to a SHA-256 digest.")
+    topic(520,"Browser and intake","A local producer exposes a signal, outcome and contract. Studio can also take one captured export, including a BigQuery job, GitHub Actions job or OpenTelemetry trace.")
     rule(L,561,R,561)
     topic(581,"Investigation engine","Python selects records within scope, orders the events and checks dependencies. It keeps the source timeline separate from the sequence of tool calls.")
     rule(L,622,R,622)
     topic(642,"Decision service","The server owns each report. Lean checks formal conditions before review and again at approval. The app records decisions without writing to the investigated systems.")
     box(L,699,B,76,navy,10)
     text(L+15,720,"Where the full workflow runs",11.4,white,True)
-    para(L+15,739,B-30,"The local 2.6 release uses engine 2.4.7, Dory 2.0 4B and native Lean 4.37.1. The earlier hosted demo has three preset scenarios and uses translated policy checks. Use the local app for uploads.",9.8,13.3,"#DCEBFF",limit=3)
+    para(L+15,739,B-30,"Studio 2.6 runs on loopback with engine 2.4.7, CPU Dory 2.0 4B and native Lean 4.37.1. Uploads accept one UTF-8 file up to 1 MiB and 256 records. The earlier hosted preview runs preset scenarios only.",9.8,13.3,"#DCEBFF",limit=3)
     pdf.showPage()
 def page2():
     header(2,"Evidence and diagnosis","Which failure explains the alert?",
@@ -166,7 +166,7 @@ def page2():
     text(L+13,445,"Half-width = max(3.5 × 1.4826 × MAD, 1% of |median|, 0.000000001)",10.35,ink,True,cap=B-26)
     para(L,480,B,"A spike alone cannot identify a cause. Plain logs provide context. When the attempt or its outcome is missing, the report states what to retrieve next.",10.6,15,limit=2)
     h(L,532,"3    Compare competing explanations")
-    para(L,552,B,"The engine scores admissible hypotheses. A winner needs at least 6 points and a lead of 2 or more over the runner-up. The scores measure relative support. They are not probabilities.",10.6,15,limit=3)
+    para(L,552,B,"The engine scores admissible hypotheses. A winner needs at least 6 points and a lead of 2 or more over the runner-up. The scores express relative evidence strength on an integer scale.",10.6,15,limit=3)
     k(L,603,"Spark replay   /   engine scores")
     text(R,603,"Minimum 6    ·    Lead required 2",8.8,sub,False,"right")
     start=L+194
@@ -183,7 +183,7 @@ def page2():
     pdf.showPage()
 def page3():
     header(3,"Repair and approval","What makes a plan eligible?",
-        "The engine can investigate more failures than it can recommend repairs for. Studio 2.6 allows approval for two plan types. Other cases can request more evidence.")
+        "Nine failure families have investigation guides. Two plan types can reach approval. Each needs specific evidence about the target, the proposed change and the revision being reviewed.")
     h(L,189,"Evidence required for a repair")
     box(L,205,B,69,pale,8)
     text(L+13,226,"Schema mismatch",11.1,blue,True)
@@ -204,36 +204,44 @@ def page3():
     para(L+14,733,B-28,"Studio treats file contents as data, screens instruction-like text and masks recognized secrets and personal details. Remove sensitive data before upload. The local session keeps results in memory. Removing a run does not erase exported files.",9.8,13.2,body,limit=3)
     pdf.showPage()
 def page4():
-    header(4,"Validation","One Spark failure, two checks",
-        "A local Spark 3.5.7 reader failed while summing passenger counts across two real NYC yellow taxi files. We tested the proposed mapping and the approval policy separately.")
-    box(L,172,B,82,navy,10)
-    for i,(val,unit) in enumerate([("5,980,721","Trip rows retained"),("0","New null values"),("7,919,029","Passenger total")]):
-        x=L+17+i*170
-        if i:rule(x-13,191,x-13,235,"#36537D")
-        text(x,210,val,21.2,white,True)
-        text(x,233,unit,10.1,"#C2DBFE")
-    h(L,287,"What the investigator saw")
-    para(L,307,B,"Spark inferred DOUBLE from January. February supplied INT64 for passenger_count. The export adapter checked the exception against both Parquet schemas and supplied a structured error code. Studio identified a schema mismatch with medium confidence.",10.3,14.6,limit=3)
-    cols=[L+8,L+158,L+266,L+377]
-    box(L,353,B,24,pale,4)
-    gridrow(369,cols,["Source month","Trip rows","Original nulls","Passenger total"],[navy]*4,[True]*4,9.5)
-    for i,row in enumerate([["January 2023","3,066,766","71,743","4,080,815"],["February 2023","2,913,955","76,817","3,838,214"]]):
-        gridrow(394+24*i,cols,row,[body]*4,[False]*4,10)
-        rule(L,402+24*i,R,402+24*i)
-    text(L,447,"Recorded CPU run",10.8,ink,True)
-    para(L,465,B,"Three tool calls retrieved three records. Dory chose the Spark failure as support in one inference with 423 input and 22 output tokens. Model review took 88.5 seconds of the 102.2-second investigation. The staging approval in the demo was scripted.",10.1,14.2,limit=3)
-    h(L,526,"Two independent checks")
-    for i,(msg,detail,shade,color) in enumerate([
-        ("Evidence removed  /  approval blocked","Removing the cited Spark error from a copy made the plan ineligible. Lean also rejected the previous approval for the changed package.",rose,red),
-        ("Mapping tested  /  totals preserved","A separate Spark job read each month, cast the column to DOUBLE and combined the results. Row counts, null counts and sums matched each source. No production data changed.",mint,teal)]):
-        y=540+75*i
-        box(L,y,B,66,shade,8)
-        text(L+13,y+19,msg,10.5,color,True)
-        para(L+13,y+36,B-26,detail,9.6,12.4,body,limit=3)
-    para(L,706,B,"This is a structured replay of one known failure class. The original business impact was unavailable, so the UI’s severity label is unverified. The result does not measure general accuracy or validate other columns.",9.7,13.5,sub,limit=3)
-    k(L,764,"Sources")
-    link(L+60,764,"NYC TLC trip records","https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page")
-    link(L+186,764,"Spark investigation log (D-045 and D-045a)","https://github.com/mahardisetyoso/nyc_taxi_supply_demand_analysis/blob/main/DECISIONS.md")
+    header(4,"Operational validation","One alert, two review decisions",
+        "A simulated dispatch dashboard reports 57 minutes of parcel ETA lag against a 30-minute target. Four tool calls trace the blocked refresh back to a denied warehouse write.")
+    box(L,174,B,116,navy,10)
+    text(L+15,196,"PARCEL ETA   /   SOURCE TIMELINE   /   UTC",8.6,"#A3D6FF",True)
+    rule(L+20,241,R-82,241,"#6791C2",1.15)
+    events=[("08:04","Prior policy","One permission"),("08:09","Write succeeds","Same writer"),
+            ("08:16","Role removed","Revision f8c42e1"),("08:42","Write denied","BigQuery"),("08:56","Stale output","Alert raised")]
+    for i,(tm,label,detail) in enumerate(events):
+        x=L+16+99*i
+        text(x,226,tm,10.6,"#B3DCFF",True)
+        dot(x+4,241,3.8,["#96C6FF","#6AE2BF","#FFDE92","#FF9D84","#FF9D84"][i])
+        text(x,262,label,9.65,white,True,cap=95)
+        text(x,276,detail,8.6,"#CBDEFF",cap=95)
+    para(L,314,B,"The earlier successful write weakens the claim that access was never granted. In both reviews Dory selected the binding change. The prior policy determines whether an engineer can safely review an exact restoration.",10.45,14.5,limit=3)
+    cols=[L+8,L+166,L+327]
+    box(L,364,B,23,pale,5)
+    gridrow(380,cols,["Review check","Complete evidence","Prior policy withdrawn"],[navy]*3,[True]*3,9.6)
+    for i,row in enumerate([["Diagnosis","Permission denied","Permission denied"],
+            ["Restore table binding","Eligible for review","Blocked by policy"],
+            ["Project-wide role","Rejected","Rejected"],
+            ["Recorded decision","Staging approval","Sent back for evidence"]]):
+        y=405+i*22
+        gridrow(y,cols,row,[body,teal if i==1 else body,red if i==1 else body],[False,i==1,i==1],9.75)
+        rule(L,y+7,R,y+7)
+    para(L,497,B,"The workflow rejected the old approval after evidence was withdrawn. Both review actions were scripted. The original policy, data and access remained unchanged.",9.7,13.6,sub,limit=2)
+    h(L,548,"Independent checks and limits")
+    for n,(label,desc) in enumerate([
+        ("Local services","A local HTTP service returned 429. A successful SQLite write cleared its alert. A rejected write identified a foreign key violation. The reason for the missing parent row remains open."),
+        ("Public trip data","Spark 3.5.7 hit a DOUBLE / INT64 mismatch across two NYC files. A separate dry run of the affected column retained all 5,980,721 rows, with zero new nulls and an unchanged passenger total."),
+        ("Coverage","Nine structured logistics examples exercise the nine failure families. One of those nine includes sufficient contract evidence for review. These examples cannot establish accuracy on unseen failures.")]):
+        y=575+58*n
+        text(L,y,label,10.6,ink,True,cap=104)
+        para(L+111,y,B-111,desc,9.7,13.1,limit=3)
+        if n<2: rule(L,y+39,R,y+39)
+    k(L,757,"Sources")
+    link(L+63,757,"Operational reports","https://github.com/tetrachloride-stack/Tracewise-Studio/tree/main/examples/operations")
+    link(L+175,757,"NYC TLC trip records","https://www.nyc.gov/site/tlc/about/tlc-trip-record-data.page")
+    link(L+297,757,"Spark incident log (D-045 and D-045a)","https://github.com/mahardisetyoso/nyc_taxi_supply_demand_analysis/blob/main/DECISIONS.md")
     pdf.showPage()
 for page in [page1,page2,page3,page4]:page()
 pdf.save()
